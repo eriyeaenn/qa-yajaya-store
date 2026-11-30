@@ -35,6 +35,7 @@ Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurn
 - [5. Struktur Repository](#5-struktur-repository)
 - [6. Menjalankan Test Otomatis](#6-menjalankan-test-otomatis)
 - [7. Jadwal (Timeline)](#7-jadwal-timeline)
+- [8. Diagram Alur](#8-diagram-alur)
 
 ## 1. Profil Objek Uji
 
@@ -157,3 +158,49 @@ gantt
 | Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Belum dimulai |
 | Eksekusi formal test case + retest | 2–4 Des 2026 | Belum dimulai |
 | Finalisasi laporan + push terakhir | 4–5 Des 2026 | Belum dimulai |
+
+## 8. Diagram Alur
+
+### Alur proses pengujian
+
+```mermaid
+flowchart LR
+    A[Inventaris website] --> B[Test plan]
+    B --> C[Test case manual]
+    C --> D[Eksekusi formal]
+    D --> E{Bug ketemu?}
+    E -->|Ya| F[Bug report]
+    F --> G[Retest]
+    G --> D
+    E -->|Tidak| H[Test report]
+```
+
+### Siklus hidup bug
+
+```mermaid
+flowchart TD
+    A[Open: bug dilaporkan] --> B[Diverifikasi tester]
+    B --> C{Keputusan}
+    C -->|Bukan defect| D[Rejected]
+    C -->|Diakui, ditunda| E[Deferred]
+    C -->|Valid| F[Diperbaiki pemilik website]
+    F --> G[Retest]
+    G -->|Masih muncul| A
+    G -->|Sudah tidak muncul| H[Closed]
+```
+
+### Alur order pelanggan
+
+```mermaid
+flowchart LR
+    A[Buka yajaya.store] --> B[Cari produk di Katalog]
+    B --> C[Buka detail produk]
+    C --> D[Pesan Sekarang]
+    D --> E[Chat WhatsApp]
+    E --> F[Konfirmasi pesanan dan pembayaran]
+    F --> G[Sablon dan produksi]
+    G --> H[Tracking pesanan]
+    H --> I[Selesai]
+```
+
+Tidak ada keranjang atau checkout di website — pemesanan dan pembayaran dikonfirmasi lewat WhatsApp.
