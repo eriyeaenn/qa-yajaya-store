@@ -34,6 +34,7 @@ Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurn
 - [4. Status Proyek](#4-status-proyek)
 - [5. Struktur Repository](#5-struktur-repository)
 - [6. Menjalankan Test Otomatis](#6-menjalankan-test-otomatis)
+- [7. Jadwal (Timeline)](#7-jadwal-timeline)
 
 ## 1. Profil Objek Uji
 
@@ -119,3 +120,40 @@ Tautan langsung ke file-file utama:
 ## 6. Menjalankan Test Otomatis
 
 Test otomatis di proyek ini direncanakan di Tahap 6: Cypress untuk E2E, Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST. Panduan instalasi dan eksekusi ada di folder masing-masing setelah Tahap 6 selesai. HTTP smoke test (Node) sudah jalan dengan hasil 5 dari 5 lolos dan akan dijalankan ulang setelah ada perubahan.
+
+## 7. Jadwal (Timeline)
+
+Deadline pengumpulan laporan: **Sabtu, 5 Desember 2026**.
+
+```mermaid
+gantt
+    title Jadwal Pengujian yajaya.store
+    dateFormat  YYYY-MM-DD
+    axisFormat  %d %b
+    section Persiapan
+    Inventaris website         :done, 2026-11-20, 1d
+    Tahap 1 README + referensi :done, 2026-11-20, 1d
+    Tahap 2 test plan          :done, 2026-11-20, 1d
+    section Audit
+    Tahap 3 test case manual   :done, 2026-11-27, 1d
+    Tahap 4 bug report         :done, 2026-11-27, 1d
+    section Laporan & eksekusi
+    Tahap 5 test report        :active, 2026-11-29, 2d
+    Tahap 6 automation         :2026-11-30, 3d
+    Tahap 7 wawancara          :2026-11-30, 3d
+    Eksekusi formal + retest   :2026-12-02, 3d
+    Finalisasi laporan         :2026-12-04, 2d
+```
+
+| Tahap | Target | Status |
+|---|---|---|
+| Inventaris website | 20 Nov 2026 | Selesai |
+| Tahap 1: README + referensi | 20 Nov 2026 | Selesai |
+| Tahap 2: test plan | 20 Nov 2026 | Selesai |
+| Tahap 3: test case manual | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
+| Tahap 4: bug report | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
+| Tahap 5: test report | 29–30 Nov 2026 | Berjalan |
+| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–2 Des 2026 | Belum dimulai |
+| Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Belum dimulai |
+| Eksekusi formal test case + retest | 2–4 Des 2026 | Belum dimulai |
+| Finalisasi laporan + push terakhir | 4–5 Des 2026 | Belum dimulai |
