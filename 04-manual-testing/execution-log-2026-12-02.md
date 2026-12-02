@@ -20,8 +20,6 @@
 
 ## Detail Hasil Eksekusi
 
-Gunakan status: `PASS`, `FAIL`, atau `BLOCKED`. Bila belum dijalankan, biarkan `NOT RUN`.
-
 | ID | Skenario | Hasil yang diharapkan | Hasil aktual | Status | Bug ID | Bukti |
 |---|---|---|---|---|---|---|
 | TC-K01 | Buka `/katalog` dan hitung kartu produk | Menampilkan 19 produk | PASS | PASS | - | `evidence/` |
