@@ -50,3 +50,7 @@ Dokumen ini berisi bug yang ditemukan pada website yajaya.store yang diuji pada 
 ## BUG-10 — Iframe peta di /kontak tampil kosong | Minor (kandidat)
 - Sumber: pengecekan 20 Nov 2026. Iframe peta di halaman kontak tampil kosong saat dibuka.
 - Harapan: peta lokasi toko tampil, atau iframe dihapus kalau memang tidak dipakai. Perlu dicek ulang, bisa jadi masalah jaringan saat pengecekan.
+
+## BUG-11 — Tombol "Pesan Sekarang" di halaman produk mengarah ke /login, bukan WhatsApp | Major
+- Sumber: eksekusi formal 3 Des 2026 (TC-K10). Tombol di /produk/kaos-30s adalah tombol JS tanpa href; diklik mengarah ke /login?next=/produk/kaos-30s, bukan ke wa.me/628568703266. Di 20 Nov 2026 tombol ini masih Pass (mengarah ke wa.me) — jadi ini regresi. Link WA mengambang "Chat YAJAYA STORE" masih mengarah ke wa.me/628568703266.
+- Harapan: tombol "Pesan Sekarang" mengarah langsung ke WhatsApp seperti sebelumnya, tanpa harus login dulu.
