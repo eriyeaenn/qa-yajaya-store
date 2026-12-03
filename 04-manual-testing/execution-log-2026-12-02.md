@@ -16,18 +16,18 @@
 | Pass | 6  |
 | Fail | 0 |
 | Blocked | 0 |
-| Belum dijalankan | 0 |
+| Belum dijalankan | 34 |
 
 ## Detail Hasil Eksekusi
 
 | ID | Skenario | Hasil yang diharapkan | Hasil aktual | Status | Bug ID | Bukti |
 |---|---|---|---|---|---|---|
-| TC-K01 | Buka `/katalog` dan hitung kartu produk | Menampilkan 19 produk | PASS | PASS | - | `evidence/` |
-| TC-K03 | Cari kata `denim` di katalog | Hanya produk Celana Denim yang relevan tampil | PASS| PASSS | - | `evidence/` |
-| TC-K05 | Pilih filter kategori Hoodie | Hanya produk kategori Hoodie tampil (1 produk sesuai hasil awal) | PASS | PASS | - | `evidence/` |
-| TC-K06 | Urutkan harga rendah ke tinggi | Produk diurutkan dari harga termurah; hasil awal menunjukkan harga pertama Rp10.000 | PASS | PASS | - | `evidence/` |
-| TC-SB01 | Kalkulator DTF: ukuran Logo, jumlah 3 | Total harga Rp30.000 | PASS | PASS | - | `evidence/` |
-| TC-NV07 | Buka `/sitemap.xml` | Sitemap dapat dibuka dan memuat halaman yang terdaftar | PASS | PASS | - | `evidence/` |
+| TC-K01 | Buka `/katalog` dan hitung kartu produk | Menampilkan 19 produk | 19 produk tampil | PASS | - | `evidence/TC-K01-katalog.png` |
+| TC-K03 | Cari kata `denim` di katalog | Hanya produk Celana Denim yang relevan tampil | Hanya produk Celana Denim tampil | PASS | - | `evidence/TC-K03-search-denim.png` |
+| TC-K05 | Pilih filter kategori Hoodie | Hanya produk kategori Hoodie tampil (1 produk sesuai hasil awal) | Hanya produk kategori Hoodie tampil (1 produk) | PASS | - | `evidence/TC-K05-filter-hoodie.png` |
+| TC-K06 | Urutkan harga rendah ke tinggi | Produk diurutkan dari harga termurah; hasil awal menunjukkan harga pertama Rp10.000 | Produk terurut dari harga termurah; harga pertama Rp10.000 | PASS | - | `evidence/TC-K06-sort-harga.png` |
+| TC-SB01 | Kalkulator DTF: ukuran Logo, jumlah 3 | Total harga Rp30.000 | Total harga Rp30.000 | PASS | - | `evidence/TC-SB01-kalkulator-dtf.png` |
+| TC-NV07 | Buka `/sitemap.xml` | Sitemap dapat dibuka dan memuat halaman yang terdaftar | Sitemap terbuka dan memuat halaman yang terdaftar | PASS | - | `evidence/TC-NV07-sitemap.png` |
 
 ## Catatan Temuan / Anomali
 
