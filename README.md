@@ -84,13 +84,16 @@ Konsekuensinya, defect yang dilaporkan di sini selalu disertai langkah reproduks
 - **Dashboard:** sudah diuji dengan akun Google (akun tes 'hansenfarm') — menu, statistik, form order 6 langkah, dan tracking sudah diperiksa. Yang belum bisa diuji: timeline tracking produksi dan invoice, karena keduanya baru muncul setelah ada pesanan.
 - **Wawancara:** belum ada narasumber. Panduan wawancara sudah siap; transkrip akan diisi setelah wawancara nyata (Tahap 7).
 
-- Ringkasan Hasil
+### Ringkasan Hasil
+
 Sampai 30 November 2026, hasil pengujian kami seperti ini:
 
-Test case manual: 40 test case direncanakan. Sebagian sudah dieksekusi saat inventarisasi (dashboard lolos, TC-L07 dan TC-L08); satu test case berstatus Blocked (TC-L09, butuh akun admin). Eksekusi formal seluruh test case dijadwalkan 2–4 Desember 2026.
-Bug: 10 bug sudah didokumentasikan sebelum eksekusi formal — 3 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di 06-bug-reports/bug-reports.md.
-HTTP smoke test: 5 dari 5 lolos.
-Verdict: belum ditentukan. Kesimpulan akhir ditulis setelah eksekusi formal dan retest selesai.
+- **Test case manual:** 40 test case direncanakan. Sebagian sudah dieksekusi saat inventarisasi (dashboard lolos, TC-L07 dan TC-L08); satu test case berstatus Blocked (TC-L09, butuh akun admin). Eksekusi formal seluruh test case dijadwalkan 2–4 Desember 2026.
+- **Bug:** 10 bug sudah didokumentasikan sebelum eksekusi formal — 3 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`.
+- **HTTP smoke test:** 5 dari 5 lolos.
+- **Verdict:** belum ditentukan. Kesimpulan akhir ditulis setelah eksekusi formal dan retest selesai.
+
+> Catatan: ringkasan ini bersifat sementara dan akan diperbarui setelah eksekusi formal 2–4 Desember 2026. Laporan ini disusun sebagai tugas kuliah Testing & QA; semua temuan berasal dari pengujian langsung di website yajaya.store dari sudut pandang pelanggan, tanpa akses ke source code.
 
 ## 5. Struktur Repository
 
