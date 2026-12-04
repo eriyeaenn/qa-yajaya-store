@@ -266,7 +266,7 @@ Catatan: karena tim penguji adalah mahasiswa dan pemilik website adalah pihak ek
 
 | Peran | Nama / pihak | Persetujuan |
 |---|---|---|
-| Anggota kelompok 1 | Mohamad Taufik Wibowo (opikbtk) |  |
+| Anggota kelompok 1 | Mohamad Taufik Wibowo (opikbtk) | Disetujui, 4 Desember 2026 |
 | Anggota kelompok 2 | Riyan Hidayat (eriyeaenn) |  |
 | Anggota kelompok 3 | Willy Saputro (willysappp) |  |
 | Dosen pengampu Testing & QA | Asep Erlan Maulana, S.Kom., M.Kom. |  |
