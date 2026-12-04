@@ -207,7 +207,7 @@ Deadline pengumpulan laporan: **Sabtu, 5 Desember 2026**. Aturan pacing dari dos
 | Tahap 5: test report | 29 Nov–4 Des 2026 | Selesai (4 Des 2026) |
 | Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–4 Des 2026 | Selesai (Cypress, JMeter, dan ZAP sudah jalan 4 Des 2026) |
 | Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Ditunda (belum ada narasumber; lihat test report §6) |
-| Eksekusi formal test case + retest | 2–4 Des 2026 | Selesai (2–4 Des 2026; 28 lolos, 11 gagal, 1 Blocked) |
+| Eksekusi formal test case + retest | 2–4 Des 2026 | Selesai (2–4 Des 2026; 28 lolos, 11 gagal, 0 Blocked) |
 | Finalisasi laporan + push terakhir | 4–5 Des 2026 | Berjalan |
 
 Jadwal di atas adalah rencana. Kalau wawancara belum dapat narasumber, bagian yang tertunda dicatat sebagai belum dilakukan atau `Blocked` di laporan, bukan diisi dengan hasil karangan.
