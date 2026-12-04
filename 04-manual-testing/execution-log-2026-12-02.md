@@ -6,7 +6,7 @@
 **OS:** Windows 11 pro 10.0.26300 Build 26300  
 **Viewport:** 1593 x 1189  
 **Jenis pengujian:** Black-box manual testing  
-**Acuan dokumen:** `03-QA-Planning/test-plan.md` dan `04-Test-Cases/test-cases-manual.md`
+**Acuan dokumen:** `02-test-plan/test-plan.md` dan `03-test-cases/test-cases-manual.md`
 
 ## Ringkasan Eksekusi
 
@@ -33,13 +33,13 @@
 
 Berdasarkan hasil pengujian terhadap enam test case yang telah dijalankan pada tanggal 2 Desember 2026, tidak ditemukan temuan atau anomali selama proses pengujian. Seluruh fitur yang diuji memberikan hasil sesuai dengan hasil yang diharapkan (expected result).
 
-Dengan demikian, tidak ada Bug ID baru yang perlu ditambahkan ke dalam 07-Bug-Reports/bug-reports.md.
+Dengan demikian, tidak ada Bug ID baru yang perlu ditambahkan ke dalam 06-bug-reports/bug-reports.md.
 
 Status temuan: Tidak ditemukan anomali.
 
 ## Bukti Pengujian
 
-Seluruh bukti pengujian berupa screenshot asli disimpan di dalam folder 05-Manual-Testing/testing-evidence/.
+Seluruh bukti pengujian berupa screenshot asli disimpan di dalam folder 04-manual-testing/testing-evidence/.
 
 Screenshot yang dilampirkan meliputi:
 TC-K01-katalog.png
