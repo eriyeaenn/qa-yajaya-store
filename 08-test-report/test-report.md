@@ -7,11 +7,15 @@ Pengujian website yajaya.store dilakukan sebagai tester eksternal
 Eksekusi formal jalan 2–3 Des 2026: 6 test case oleh Willy (2 Des)
 dan 34 test case lewat browser (3 Des). Total yang direncanakan:
 **40 test case manual** dan **10 bug** yang sudah didokumentasikan
-sebelum eksekusi, plus **1 bug baru** yang ketemu saat eksekusi.
+sebelum eksekusi, plus **1 bug baru** yang ketemu saat eksekusi dan
+**3 bug baru** dari scan keamanan ZAP 4 Des 2026.
 
 **Verdict: BELUM LAYAK RILIS** — tiga bug Major dari
 sebelumnya masih ada (BUG-01, BUG-02, BUG-03), ditambah satu regresi
-Major baru (BUG-11): tombol "Pesan Sekarang" di halaman produk kini
+Major baru (BUG-11) dan tiga bug Major baru dari scan ZAP
+(BUG-12 s.d. BUG-14: header keamanan CSP, CORS, dan
+anti-clickjacking tidak dipasang): tombol "Pesan Sekarang" di
+halaman produk kini
 mengarah ke halaman login, bukan ke WhatsApp, jadi jalur order utama
 dari halaman produk tertutup. Perlu diperbaiki dan di-retest dulu
 sebelum rilis.
@@ -62,7 +66,7 @@ mesti dites dari HP atau Chrome DevTools).
 
 ## 4. Ringkasan Bug
 
-Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru:
+Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru dari eksekusi dan 3 bug baru dari scan ZAP 4 Des 2026:
 
 | Bug | Temuan | Severity | Hasil retest |
 |---|---|---|---|
@@ -77,6 +81,9 @@ Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru:
 | BUG-09 | Footer "©2026YAJAYA STORE" tanpa spasi | Cosmetic | Sudah tidak muncul (TC-NV04 — footer kini "© 2026 YAJAYA STORE") |
 | BUG-10 | Iframe peta di /kontak tampil kosong | Minor (kandidat) | Sudah tidak muncul (TC-NV05 — peta tampil lengkap) |
 | BUG-11 | Tombol "Pesan Sekarang" di halaman produk mengarah ke /login, bukan WhatsApp | Major | Baru, ketemu saat eksekusi (TC-K10) |
+| BUG-12 | Header Content-Security-Policy (CSP) tidak dipasang | Major | Baru, ketemu saat scan ZAP (4 Des 2026) |
+| BUG-13 | Konfigurasi CORS mengizinkan semua domain (Access-Control-Allow-Origin: *) | Major | Baru, ketemu saat scan ZAP (4 Des 2026) |
+| BUG-14 | Header Anti-clickjacking (X-Frame-Options) tidak dipasang | Major | Baru, ketemu saat scan ZAP (4 Des 2026) |
 
 BUG-11 ini regresi: di pengujian 20 Nov tombol yang sama masih
 mengarah ke WhatsApp. Link WhatsApp mengambang di halaman produk
@@ -116,7 +123,16 @@ tapi tombol utamanya tidak.
   dicoba. Di VM ini JMeter tetap tidak bisa jalan (sampler
   HTTP-nya mengabaikan semua konfigurasi proxy — 3 run × 30
   sampel, semuanya error).
-- **OWASP ZAP (DAST):** tidak jalan — tidak ada Docker di VM ini.
+- **OWASP ZAP (DAST):** sudah jalan di laptop 4 Des 2026 (ZAP desktop
+  2.17.1, Automated Scan: spider + active scan, tanpa login dan tanpa
+  submit form): 6 alert — 0 High, 3 Medium, 1 Low, 2 Informational.
+  Tiga Medium jadi bug baru: BUG-12 (header CSP tidak dipasang),
+  BUG-13 (CORS `Access-Control-Allow-Origin: *` di file font dan
+  favicon), BUG-14 (header Anti-clickjacking tidak dipasang). Low
+  (X-Content-Type-Options tidak dipasang) dan 2 Informational
+  (aturan cache, respon dari cache) dicatat sebagai catatan, bukan
+  bug. Tidak ada SQL injection, XSS aktif, atau kebocoran data yang
+  terdeteksi.
 - **HTTP smoke test:** 5 dari 5 lolos (30 Nov 2026 — homepage 200,
   835 ms). Hasil manual TC-PF04 juga mendukung: semua halaman HTTP
   200 dan render sekitar 1–2 detik di desktop.
@@ -131,20 +147,23 @@ jadi bagian ini tidak diisi dari hasil wawancara dan tidak dikarang.
 
 - **Kesimpulan:** website belum layak rilis. Dari 40 test case,
   25 lolos (62,5%), 11 gagal, 4 Blocked. Delapan dari sepuluh bug
-  lama masih ada, dan ada satu regresi Major baru (BUG-11).
+  lama masih ada, dan ada satu regresi Major baru (BUG-11) plus tiga
+  bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14).
   Dua bug lama sudah tidak muncul lagi (BUG-09 footer, BUG-10 peta).
 - **Rekomendasi buat pemilik website** (urut dari yang paling
   mengganggu pelanggan dulu): perbaiki tombol "Pesan Sekarang"
   supaya kembali mengarah ke WhatsApp (BUG-11); perbaiki filter
   dan lightbox galeri (BUG-01, BUG-02); perbaiki kartu kategori
   Polo Shirt di Home supaya mengarah ke katalog, bukan ke halaman
-  login (BUG-03). Setelah itu, lanjut ke BUG-04, BUG-05, dan
-  BUG-06, lalu perbaiki artikel blog lama dan judul katalog dobel
-  (BUG-07, BUG-08).
+  login (BUG-03); pasang header keamanan CSP, CORS, dan
+  anti-clickjacking (BUG-12 s.d. BUG-14). Setelah itu, lanjut ke
+  BUG-04, BUG-05, dan BUG-06, lalu perbaiki artikel blog lama dan
+  judul katalog dobel (BUG-07, BUG-08).
 - **Keterbatasan pengujian:** tidak ada pengujian API (§5.5 test
   plan); invoice dan tracking produksi belum bisa diuji tanpa
   pesanan sungguhan; TC-L07/TC-L08 Blocked karena sign-in akun tes
   tidak tersedia di browser eksekusi; TC-AX02 Blocked karena
   viewport mobile tidak bisa diubah di browser eksekusi; JMeter
-  dan ZAP belum berhasil dijalankan di mesin ini; wawancara
-  Blocked karena belum ada narasumber.
+  dan ZAP tidak bisa dijalankan di mesin ini (keduanya sudah
+  dijalankan di laptop — lihat §5); wawancara Blocked karena
+  belum ada narasumber.
