@@ -16,7 +16,7 @@ docker run --rm -v $(pwd):/zap/wrk:rw \
 Kalau tidak ada Docker: install ZAP desktop, jalankan "Automated Scan"
 dengan URL yang sama, lalu export HTML report.
 
-## Yang dicatat ke laporan (09-Final-Report / 07-Bug-Reports)
+## Yang dicatat ke laporan (08-test-report / 06-bug-reports)
 
 - Alert level High/Medium saja yang jadi kandidat bug baru; Low/Informational
   dicatat sebagai catatan, bukan bug.
