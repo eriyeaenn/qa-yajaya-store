@@ -200,12 +200,12 @@ Deadline pengumpulan laporan: **Sabtu, 5 Desember 2026**. Aturan pacing dari dos
 | Inventaris website | 20 Nov 2026 | Selesai |
 | Tahap 1: README + referensi | 20 Nov 2026 | Selesai |
 | Tahap 2: test plan (dokumen ini) | 20 Nov 2026 | Selesai |
-| Tahap 3 audit: test case manual | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
-| Tahap 4 audit: bug report | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
-| Tahap 5: test report | 29–30 Nov 2026 | Selesai (4 Des 2026) |
-| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–2 Des 2026 | Selesai (Cypress jalan 4 Des 2026; JMeter/ZAP keterbatasan) |
+| Tahap 3 audit: test case manual | 20–27 Nov 2026 | Selesai (di-push 27 Nov 2026) |
+| Tahap 4 audit: bug report | 20–27 Nov 2026 | Selesai (di-push 27 Nov 2026) |
+| Tahap 5: test report | 29 Nov–4 Des 2026 | Selesai (4 Des 2026) |
+| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–4 Des 2026 | Selesai (Cypress jalan 4 Des 2026; JMeter/ZAP keterbatasan) |
 | Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Ditunda (belum ada narasumber; lihat test report §6) |
-| Eksekusi formal test case + retest | 2–4 Des 2026 | Selesai (2–3 Des 2026; 25 lolos, 11 gagal, 4 Blocked) |
+| Eksekusi formal test case + retest | 2–3 Des 2026 | Selesai (2–3 Des 2026; 25 lolos, 11 gagal, 4 Blocked) |
 | Finalisasi laporan + push terakhir | 4–5 Des 2026 | Selesai (4 Des 2026) |
 
 Jadwal di atas adalah rencana. Kalau wawancara belum dapat narasumber, bagian yang tertunda dicatat sebagai belum dilakukan atau `Blocked` di laporan, bukan diisi dengan hasil karangan.
