@@ -59,6 +59,7 @@ Di luar ruang lingkup: admin (di luar sudut pandang pelanggan), keranjang belanj
 - [7. Menjalankan Test Otomatis](#7-menjalankan-test-otomatis)
 - [8. Jadwal (Timeline)](#8-jadwal-timeline)
 - [9. Diagram Alur](#9-diagram-alur)
+- [Pernyataan Akademik (Disclaimer)](#pernyataan-akademik-disclaimer)
 
 ## 1. Profil Objek Uji
 
@@ -153,6 +154,19 @@ Eksekusi formal selesai 2–4 Desember 2026, hasilnya seperti ini:
 - **Bug:** 15 bug sudah didokumentasikan — 8 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang"), 3 bug baru dari scan ZAP 4 Des 2026 (BUG-12 s.d. BUG-14, header keamanan), dan 1 bug baru dari pemeriksaan dashboard 4 Des 2026 (BUG-15, form order terisi data dummy).
 - **Test otomatis:** Cypress E2E 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026). HTTP smoke test 5 dari 5 lolos. JMeter dan ZAP sudah jalan di laptop (4 Des 2026) — rinciannya di test report §5.
 - **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11) dan 3 bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14). Rincian lengkapnya ada di `08-test-report/test-report.md`.
+
+Per kategori:
+
+| Modul yang Diuji | Total Test Case | Lolos | Gagal | Blocked | Persentase Lolos |
+|---|---|---|---|---|---|
+| Login & register | 8 | 8 | 0 | 0 | 100% |
+| Katalog & produk | 12 | 9 | 3 | 0 | 75% |
+| Sablon, galeri, blog | 9 | 4 | 5 | 0 | 44,4% |
+| Navigasi & konten | 7 | 4 | 3 | 0 | 57,1% |
+| Performa & aksesibilitas | 3 | 3 | 0 | 0 | 100% |
+| **Total Keseluruhan** | **39** | **28** | **11** | **0** | **71,8%** |
+
+Catatan: per 4 Des 2026, 13 bug masih Open (BUG-01 s.d. BUG-08 masih ada, BUG-11 s.d. BUG-15 baru) dan 2 sudah tidak muncul (BUG-09 footer, BUG-10 peta). Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`.
 
 > Catatan: laporan ini disusun sebagai tugas kuliah Testing & QA; semua temuan berasal dari pengujian langsung di website yajaya.store dari sudut pandang pelanggan, tanpa akses ke source code.
 
@@ -303,3 +317,9 @@ flowchart LR
 ```
 
 Tidak ada keranjang atau checkout di website — pemesanan dan pembayaran dikonfirmasi lewat WhatsApp.
+
+## Pernyataan Akademik (Disclaimer)
+
+Seluruh aktivitas pengujian yang terdokumentasi dalam repositori ini dilakukan secara etis dan semata-mata untuk keperluan pembelajaran akademik pada mata kuliah Testing & QA Perangkat Lunak di Universitas Pamulang. Pengujian dilakukan dari sudut pandang pelanggan (*black-box*), tanpa akses ke source code.
+
+Pengujian tidak melibatkan tindakan eksploitatif atau pengujian keamanan invasif yang dapat mengganggu ketersediaan layanan maupun data pada situs web <https://www.yajaya.store/>. Pengujian keamanan (OWASP ZAP) hanya berupa pemindaian standar tanpa login, tanpa submit form, dan tanpa mengubah data. Tidak ada pesanan sungguhan yang dibuat dan tidak ada pesan WhatsApp yang dikirim selama pengujian; pengujian login hanya memakai akun tes "hansenfarm", bukan akun pribadi.
