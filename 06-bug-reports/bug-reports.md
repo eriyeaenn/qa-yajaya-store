@@ -1,7 +1,7 @@
 # Bug Reports — yajaya.store
 Format mengikuti ISO/IEC/IEEE 29119-3:2021 (Test Incident Report). Setiap bug perlu reproduksi ulang formal + screenshot/bukti sebelum final.
 
-Dokumen ini berisi bug yang ditemukan pada website yajaya.store yang diuji pada 20 November 2026.
+Dokumen ini berisi bug yang ditemukan pada website yajaya.store yang diuji pada 20 November 2026 dan 2–4 Desember 2026.
 
 ## BUG-01 — Filter galeri tidak memfilter, malah membuka lightbox | Major
 - Sumber: pengecekan 20 Nov 2026, pagi (3x) dan sore (2x). Langkah: buka /galeri, klik filter Komunitas / Sekolah / Perusahaan.
@@ -54,3 +54,21 @@ Dokumen ini berisi bug yang ditemukan pada website yajaya.store yang diuji pada 
 ## BUG-11 — Tombol "Pesan Sekarang" di halaman produk mengarah ke /login, bukan WhatsApp | Major
 - Sumber: eksekusi formal 3 Des 2026 (TC-K10). Tombol di /produk/kaos-30s adalah tombol JS tanpa href; diklik mengarah ke /login?next=/produk/kaos-30s, bukan ke wa.me/628568703266. Di 20 Nov 2026 tombol ini masih Pass (mengarah ke wa.me) — jadi ini regresi. Link WA mengambang "Chat YAJAYA STORE" masih mengarah ke wa.me/628568703266.
 - Harapan: tombol "Pesan Sekarang" mengarah langsung ke WhatsApp seperti sebelumnya, tanpa harus login dulu.
+
+## BUG-12 — Header Content-Security-Policy (CSP) tidak dipasang | Major
+- Sumber: OWASP ZAP 2.17.1, Automated Scan 4 Des 2026 (plugin 10038, CWE-693). Ditemukan di 5 halaman: /blog, /dashboard/pesanan/baru, /galeri, /kontak, /sablon.
+- Aktual: respon server tidak mengirim header Content-Security-Policy sama sekali.
+- Harapan: server mengirim header Content-Security-Policy yang membatasi sumber konten yang boleh dimuat (JavaScript, CSS, frame, font, gambar).
+- Catatan: tanpa CSP, situs lebih rentan terhadap serangan XSS dan injeksi konten — penyerang yang berhasil menyisipkan skrip bisa menjalankannya di browser pengunjung. Ini masalah konfigurasi server, bukan fitur yang rusak, jadi pemakaian normal tidak terganggu.
+
+## BUG-13 — Konfigurasi CORS mengizinkan semua domain (Access-Control-Allow-Origin: *) | Major
+- Sumber: OWASP ZAP 2.17.1, Automated Scan 4 Des 2026. Ditemukan di 6 URL: 4 file font (/_next/static/media/*.woff2) dan favicon.ico.
+- Aktual: respon mengirim `Access-Control-Allow-Origin: *`, jadi situs mana pun boleh membaca respon dari URL tersebut.
+- Harapan: header CORS hanya mengizinkan domain yang memang perlu, bukan `*`.
+- Catatan: yang terkena adalah file statis publik (font dan favicon), jadi risikonya lebih kecil daripada kalau yang terkena API berisi data — tapi konfigurasinya tetap sebaiknya diperketat.
+
+## BUG-14 — Header Anti-clickjacking (X-Frame-Options) tidak dipasang | Major
+- Sumber: OWASP ZAP 2.17.1, Automated Scan 4 Des 2026. Ditemukan di 5 halaman: /, /dashboard/pesanan/baru, /galeri, /sablon.
+- Aktual: respon server tidak mengirim header X-Frame-Options (atau CSP frame-ancestors), jadi halaman bisa dibuka di dalam frame situs lain.
+- Harapan: server mengirim header X-Frame-Options: DENY atau SAMEORIGIN (atau frame-ancestors di CSP).
+- Catatan: tanpa header ini, situs bisa dipakai untuk clickjacking — halaman toko dibingkai di situs penyerang dan klik pengguna dibajak. Pemakaian normal tidak terganggu.
