@@ -175,6 +175,20 @@ qa-yajaya-store/
     └── test-report.md                      # Laporan akhir (verdict: belum layak rilis)
 ```
 
+### 🧭 Jelajahi Repositori
+
+Klik tautan di bawah untuk langsung membuka folder yang dicari, tanpa menelusuri repositori satu per satu:
+
+- [00-docs](00-docs) — inventaris website (multi-halaman, 19 produk, login Google-only)
+- [01-references](01-references) — standar ISO/IEEE 29119 & 25010, jurnal 2022–2026
+- [02-test-plan](02-test-plan) — test plan: tujuan, ruang lingkup, jadwal, kriteria, risiko
+- [03-test-cases](03-test-cases) — test case manual (40 test case)
+- [04-manual-testing](04-manual-testing) — pendekatan black-box/grey-box/white-box, log eksekusi, bukti (screenshot)
+- [05-automation](05-automation) — skrip Cypress E2E, JMeter, panduan ZAP, dan hasil run
+- [06-bug-reports](06-bug-reports) — laporan bug (BUG-01 s.d. BUG-11) dan retest
+- [07-interview](07-interview) — panduan wawancara QA/tester
+- [08-test-report](08-test-report) — laporan akhir (verdict: belum layak rilis)
+
 Tautan langsung ke file-file utama:
 
 - [Inventaris Website](00-docs/site-inventory-2026-11-20.md)
