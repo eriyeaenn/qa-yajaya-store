@@ -7,7 +7,7 @@ Pengujian website yajaya.store dilakukan sebagai tester eksternal
 Eksekusi formal jalan 2–4 Des 2026: 6 test case oleh Willy (2 Des),
 34 test case lewat browser (3 Des), dan 3 test case oleh user di
 browser sendiri (4 Des: TC-AX02, TC-L07, TC-L08). Total yang
-direncanakan: **40 test case manual** dan **10 bug** yang sudah
+direncanakan: **39 test case manual** dan **10 bug** yang sudah
 didokumentasikan sebelum eksekusi, plus **1 bug baru** yang ketemu
 saat eksekusi, **3 bug baru** dari scan keamanan ZAP 4 Des 2026,
 dan **1 bug baru** dari pemeriksaan dashboard 4 Des 2026 (BUG-15).
@@ -37,29 +37,30 @@ sebelum rilis.
 
 ## 3. Ringkasan Hasil Eksekusi
 
-Eksekusi formal 2–3 Des 2026 (40 test case):
+Eksekusi formal 2–4 Des 2026 (39 test case):
 
 | | Jumlah |
 |---|---|
-| Test case direncanakan | 40 |
-| Test case dieksekusi | 40 |
+| Test case direncanakan | 39 |
+| Test case dieksekusi | 39 |
 | Lolos (Pass) | 28 |
 | Gagal (Fail) | 11 |
-| Blocked | 1 |
-| Persentase lolos | 70% (28 dari 40) |
+| Blocked | 0 |
+| Persentase lolos | 71,8% (28 dari 39) |
 
 Per kategori:
 
 | Kategori | Direncanakan | Lolos | Gagal | Blocked |
 |---|---|---|---|---|
-| Login & register | 9 | 8 | 0 | 1 |
+| Login & register | 8 | 8 | 0 | 0 |
 | Katalog & produk | 12 | 9 | 3 | 0 |
 | Sablon, galeri, blog | 9 | 4 | 5 | 0 |
 | Navigasi & konten | 7 | 4 | 3 | 0 |
 | Performa & aksesibilitas | 3 | 3 | 0 | 0 |
 
-Yang Blocked (1): TC-L09 (butuh akun dengan peran berbeda, di luar
-sudut pandang pelanggan). TC-L07 dan TC-L08 sudah lolos: dites 4 Des
+Tidak ada test case yang Blocked. TC-L09 dihapus dari daftar test
+case (4 Des 2026) karena butuh akun dengan peran berbeda, di luar
+sudut pandang pelanggan. TC-L07 dan TC-L08 sudah lolos: dites 4 Des
 2026 oleh user di browser sendiri dengan akun tes hansenfarm — login
 berhasil, dashboard, tracking, form order 6 langkah, dan profil
 tampil. TC-L08 lolos sebagian: bagian invoice tidak bisa dites tanpa
@@ -150,8 +151,8 @@ jadi bagian ini tidak diisi dari hasil wawancara dan tidak dikarang.
 
 ## 7. Kesimpulan dan Rekomendasi
 
-- **Kesimpulan:** website belum layak rilis. Dari 40 test case,
-  28 lolos (70%), 11 gagal, 1 Blocked. Delapan dari sepuluh bug
+- **Kesimpulan:** website belum layak rilis. Dari 39 test case,
+  28 lolos (71,8%), 11 gagal, 0 Blocked. Delapan dari sepuluh bug
   lama masih ada, dan ada satu regresi Major baru (BUG-11) plus tiga
   bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14) plus satu bug
   Major baru dari pemeriksaan dashboard (BUG-15).
@@ -169,8 +170,9 @@ jadi bagian ini tidak diisi dari hasil wawancara dan tidak dikarang.
 - **Keterbatasan pengujian:** tidak ada pengujian API (§5.5 test
   plan); invoice dan tracking produksi belum bisa diuji tanpa
   pesanan sungguhan (jadi bagian invoice di TC-L08 tetap belum
-  terverifikasi); TC-L09 Blocked karena butuh akun dengan peran
-  berbeda, di luar sudut pandang pelanggan; JMeter dan ZAP tidak
+  terverifikasi); TC-L09 dihapus dari daftar test case karena butuh
+  akun dengan peran berbeda, di luar sudut pandang pelanggan;
+  JMeter dan ZAP tidak
   bisa dijalankan di mesin ini (keduanya sudah dijalankan di
   laptop — lihat §5); wawancara Blocked karena belum ada
   narasumber.
