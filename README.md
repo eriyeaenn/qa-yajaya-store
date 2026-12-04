@@ -199,14 +199,14 @@ gantt
     Tahap 1 README + referensi :done, 2026-11-20, 1d
     Tahap 2 test plan          :done, 2026-11-20, 1d
     section Audit
-    Tahap 3 test case manual   :done, 2026-11-27, 1d
-    Tahap 4 bug report         :done, 2026-11-27, 1d
+    Tahap 3 test case manual   :done, 2026-11-20, 2026-11-27
+    Tahap 4 bug report         :done, 2026-11-20, 2026-11-27
     section Laporan & eksekusi
-    Tahap 5 test report        :active, 2026-11-29, 2d
-    Tahap 6 automation         :2026-11-30, 3d
-    Tahap 7 wawancara          :2026-11-30, 3d
-    Eksekusi formal + retest   :2026-12-02, 3d
-    Finalisasi laporan         :2026-12-04, 2d
+    Tahap 5 test report        :done, 2026-11-29, 2026-12-04
+    Tahap 6 automation         :done, 2026-11-30, 2026-12-04
+    Tahap 7 wawancara          :2026-11-30, 2026-12-02
+    Eksekusi formal + retest   :done, 2026-12-02, 2026-12-03
+    Finalisasi laporan         :active, 2026-12-04, 2026-12-05
 ```
 
 | Tahap | Target | Status |
@@ -214,12 +214,12 @@ gantt
 | Inventaris website | 20 Nov 2026 | Selesai |
 | Tahap 1: README + referensi | 20 Nov 2026 | Selesai |
 | Tahap 2: test plan | 20 Nov 2026 | Selesai |
-| Tahap 3: test case manual | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
-| Tahap 4: bug report | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
-| Tahap 5: test report | 29–30 Nov 2026 | Selesai |
-| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–2 Des 2026 | Selesai (Cypress jalan; JMeter & ZAP keterbatasan) |
+| Tahap 3: test case manual | 20–27 Nov 2026 | Selesai (di-push 27 Nov 2026) |
+| Tahap 4: bug report | 20–27 Nov 2026 | Selesai (di-push 27 Nov 2026) |
+| Tahap 5: test report | 29 Nov–4 Des 2026 | Selesai |
+| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–4 Des 2026 | Selesai (Cypress jalan; JMeter & ZAP keterbatasan) |
 | Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Ditunda (Blocked, belum ada narasumber) |
-| Eksekusi formal test case + retest | 2–4 Des 2026 | Selesai |
+| Eksekusi formal test case + retest | 2–3 Des 2026 | Selesai |
 | Finalisasi laporan + push terakhir | 4–5 Des 2026 | Berjalan |
 
 ## 9. Diagram Alur
