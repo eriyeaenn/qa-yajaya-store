@@ -111,15 +111,15 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 
 **Jenis pengujian per karakteristik kualitas (ISO 25010:2023):** functional suitability, interaction capability, reliability (prioritas tinggi), performance efficiency, security (prioritas sedang). Maintainability, flexibility, dan safety tidak dinilai karena butuh akses kode dan infrastruktur.
 
-> **Yang masih tertahan:** TC-L07 dan TC-L08 (login + dashboard, butuh sign-in akun tes yang tidak tersedia di browser eksekusi), TC-L09 (butuh akun admin), TC-AX02 (viewport mobile 360/768px), wawancara (Blocked — belum ada narasumber), JMeter (tidak jalan di VM karena proxy) dan ZAP (belum jalan, tidak ada Docker).
+> **Yang masih tertahan:** TC-L07 dan TC-L08 (login + dashboard, butuh sign-in akun tes yang tidak tersedia di browser eksekusi), TC-L09 (butuh akun admin), TC-AX02 (viewport mobile 360/768px), wawancara (Blocked — belum ada narasumber), JMeter (tidak jalan di VM karena proxy).
 
 ## 5. Status Proyek
 
 - **Inventaris website:** selesai. Website multi-halaman, 19 produk, login Google-only, order lewat WhatsApp.
 - **Test plan:** selesai, mengikuti inventaris terbaru.
 - **Test case manual:** 40 test case, eksekusi formal selesai 2–3 Des 2026: 25 lolos, 11 gagal, 4 Blocked (62,5%).
-- **Bug report:** 11 bug sudah didokumentasikan (BUG-01 sampai BUG-11), lengkap dengan langkah reproduksi, severity, dan priority — 4 Major, 4 Minor, 3 Cosmetic.
-- **Test otomatis:** HTTP smoke test 5 dari 5 lolos. Cypress E2E sudah jalan (4 Des 2026): 9 dari 15 tes lolos, 0 gagal, 6 di-skip. JMeter sudah jalan di laptop (4 Des 2026): baseline 10 user, load 50, stress 200, dan spike 200 — 1.380 sampel, 0 error, paling lambat 830 ms. ZAP belum jalan (tidak ada Docker) — dicatat sebagai keterbatasan di test report.
+- **Bug report:** 14 bug sudah didokumentasikan (BUG-01 sampai BUG-14), lengkap dengan langkah reproduksi, severity, dan priority — 7 Major, 4 Minor, 3 Cosmetic.
+- **Test otomatis:** HTTP smoke test 5 dari 5 lolos. Cypress E2E sudah jalan (4 Des 2026): 9 dari 15 tes lolos, 0 gagal, 6 di-skip. JMeter sudah jalan di laptop (4 Des 2026): baseline 10 user, load 50, stress 200, dan spike 200 — 1.380 sampel, 0 error, paling lambat 830 ms. ZAP sudah jalan di laptop (4 Des 2026): 6 alert, 0 High, 3 Medium jadi BUG-12 s.d. BUG-14.
 - **Dashboard:** sudah diuji dengan akun Google (akun tes 'hansenfarm') — menu, statistik, form order 6 langkah, dan tracking sudah diperiksa. Yang belum bisa diuji: timeline tracking produksi dan invoice, karena keduanya baru muncul setelah ada pesanan.
 - **Wawancara:** belum ada narasumber (Blocked di test report §6; dikerjakan menyusul setelah laporan ini). Panduan wawancara sudah siap; transkrip akan diisi setelah wawancara nyata (Tahap 7).
 
@@ -128,9 +128,9 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 Eksekusi formal selesai 2–3 Desember 2026, hasilnya seperti ini:
 
 - **Test case manual:** 40 dieksekusi — 25 lolos, 11 gagal, 4 Blocked (62,5% lolos). Yang Blocked: TC-L07 dan TC-L08 (login dan dashboard, butuh sign-in akun tes yang tidak tersedia di browser eksekusi), TC-L09, dan TC-AX02 (viewport mobile).
-- **Bug:** 11 bug sudah didokumentasikan — 4 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang").
-- **Test otomatis:** Cypress E2E 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026). HTTP smoke test 5 dari 5 lolos. JMeter dan ZAP dicatat sebagai keterbatasan (lihat test report §5).
-- **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11). Rincian lengkapnya ada di `08-test-report/test-report.md`.
+- **Bug:** 14 bug sudah didokumentasikan — 7 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang") dan 3 bug baru dari scan ZAP 4 Des 2026 (BUG-12 s.d. BUG-14, header keamanan).
+- **Test otomatis:** Cypress E2E 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026). HTTP smoke test 5 dari 5 lolos. JMeter dan ZAP sudah jalan di laptop (4 Des 2026) — rinciannya di test report §5.
+- **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11) dan 3 bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14). Rincian lengkapnya ada di `08-test-report/test-report.md`.
 
 > Catatan: laporan ini disusun sebagai tugas kuliah Testing & QA; semua temuan berasal dari pengujian langsung di website yajaya.store dari sudut pandang pelanggan, tanpa akses ke source code.
 
@@ -231,7 +231,7 @@ gantt
 | Tahap 3: test case manual | 20–27 Nov 2026 | Selesai (di-push 27 Nov 2026) |
 | Tahap 4: bug report | 20–27 Nov 2026 | Selesai (di-push 27 Nov 2026) |
 | Tahap 5: test report | 29 Nov–4 Des 2026 | Selesai |
-| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–4 Des 2026 | Selesai (Cypress jalan; JMeter & ZAP keterbatasan) |
+| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–4 Des 2026 | Selesai (Cypress, JMeter, dan ZAP sudah jalan 4 Des 2026) |
 | Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Ditunda (Blocked, belum ada narasumber) |
 | Eksekusi formal test case + retest | 2–3 Des 2026 | Selesai |
 | Finalisasi laporan + push terakhir | 4–5 Des 2026 | Berjalan |
