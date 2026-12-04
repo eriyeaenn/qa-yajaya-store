@@ -1,3 +1,9 @@
 # Automation
 
-Folder ini berisi skrip testing otomatis (direncanakan, Tahap 6): Cypress untuk E2E, Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST. Skripnya akan ditambahkan setelah Tahap 6 dikerjakan.
+Folder ini berisi skrip dan hasil pengujian otomatis website yajaya.store (Tahap 6):
+
+- [cypress/](cypress/) — skrip Cypress E2E (`e2e/smoke.cy.js`) dan hasil run: 4 Des 2026, 9 dari 15 tes lolos, 0 gagal, 6 di-skip.
+- [jmeter/](jmeter/) — skrip load test (`yajaya-load.jmx`) dan temuan: JMeter tidak bisa jalan di VM ini (proxy), jadi load test dicatat sebagai keterbatasan.
+- [security-dast/](security-dast/) — panduan baseline scan OWASP ZAP (ZAP belum dijalankan, tidak ada Docker di VM ini).
+
+HTTP smoke test (Node) 5 dari 5 lolos — hasilnya ada di test report §5.
