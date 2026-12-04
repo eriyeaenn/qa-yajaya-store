@@ -72,3 +72,9 @@ Dokumen ini berisi bug yang ditemukan pada website yajaya.store yang diuji pada 
 - Aktual: respon server tidak mengirim header X-Frame-Options (atau CSP frame-ancestors), jadi halaman bisa dibuka di dalam frame situs lain.
 - Harapan: server mengirim header X-Frame-Options: DENY atau SAMEORIGIN (atau frame-ancestors di CSP).
 - Catatan: tanpa header ini, situs bisa dipakai untuk clickjacking — halaman toko dibingkai di situs penyerang dan klik pengguna dibajak. Pemakaian normal tidak terganggu.
+
+## BUG-15 — Form order terisi data dummy (alamat + nomor WA) yang bukan dari profil | Major
+- Sumber: eksekusi formal 4 Des 2026 (TC-L08), dikonfirmasi ulang dari temuan 20 Nov 2026. Langkah: login sebagai hansenfarm, buka /dashboard/pesanan/baru, scroll ke langkah 6 (File Desain & Pengiriman).
+- Aktual: kolom "No. WhatsApp Konfirmasi" sudah terisi "081234567890" dan kolom "Alamat Pengiriman" sudah terisi "Jl. Pajajaran No. 45, Bogor", padahal di halaman Profil nomor WhatsApp dan alamat lengkap pengiriman masih kosong (hanya Kota "Bogor" dan Kode Pos "16143" yang terisi). Jadi data di form order bukan berasal dari profil pengguna.
+- Harapan: kolom nomor WhatsApp dan alamat pengiriman kosong kalau profil belum diisi, atau terisi dari data profil yang sebenarnya.
+- Catatan: kalau pengguna tidak sadar dan langsung submit, pesanan bisa terkirim dengan nomor WA dan alamat yang salah.
