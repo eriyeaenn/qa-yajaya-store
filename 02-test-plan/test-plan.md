@@ -166,7 +166,7 @@ Strategi pengujian proyek ini mengikuti ISO/IEC/IEEE 29119-1:2022 (konsep) dan I
 | Performance | Apache JMeter | Load (50–100 user), stress (200–500 user), spike (lonjakan 10 ke 200 user); metrik response time, throughput, error rate |
 | Security DAST | OWASP ZAP | Baseline scan, pemeriksaan header keamanan HTTP, pemindaian pasif dan aktif pada halaman publik |
 
-Skrip otomatisasi dikerjakan di Tahap 6: Cypress sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip), JMeter sudah dieksekusi di laptop 4 Des 2026 (30 sampel, 0 error, rata-rata 159 ms; gagal jalan di VM ini karena proxy), dan ZAP belum dijalankan (tidak ada Docker). Hasil lengkapnya ada di test report §5.
+Skrip otomatisasi dikerjakan di Tahap 6: Cypress sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip), JMeter sudah dieksekusi di laptop 4 Des 2026 (baseline 10 user, load 50, stress 200, spike 200 — 1.380 sampel, 0 error, paling lambat 830 ms; gagal jalan di VM ini karena proxy), dan ZAP belum dijalankan (tidak ada Docker). Hasil lengkapnya ada di test report §5.
 
 Skenario JMeter ada di `05-automation/jmeter/`: `yajaya-load.jmx` (baseline 10 user), `yajaya-load-50.jmx` (load 50 user, ramp-up 50 detik), `yajaya-stress-200.jmx` (stress 200 user, ramp-up 100 detik), dan `yajaya-spike-200.jmx` (spike 200 user, ramp-up 10 detik).
 
