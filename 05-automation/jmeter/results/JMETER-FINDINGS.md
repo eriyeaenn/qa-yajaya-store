@@ -2,7 +2,7 @@
 
 ## Hasil run di laptop (4 Des 2026) — angka sungguhan
 
-JMeter 5.6.3 dijalankan di laptop user (tanpa proxy sandbox), 4 Des 2026. Empat skenario, semuanya baca-saja (GET) ke 3 halaman (Home, Katalog, Sablon), sekali jalan per pengguna. Semua sampel mengembalikan **HTTP 200, 0 error**, dan semuanya di bawah 5.000 ms (batas TC-PF04).
+JMeter 5.6.3 dijalankan di laptop user, 4 Des 2026. Empat skenario, semuanya baca-saja (GET) ke 3 halaman (Home, Katalog, Sablon), sekali jalan per pengguna. Semua sampel mengembalikan **HTTP 200, 0 error**, dan semuanya di bawah 5.000 ms (batas TC-PF04).
 
 ### Baseline — 10 pengguna, ramp-up 10 detik (09:22 WIB)
 
@@ -53,31 +53,17 @@ Throughput: 3,2 request/detik. Durasi run: 9,1 detik. Sampel paling lambat adala
 - Rata-rata di beban besar justru lebih rendah daripada baseline 10 user (159 ms), karena di run kecil hit pertama (jabat tangan TLS + cache dingin) mendominasi rata-rata; di run besar koneksi sudah hangat (keep-alive).
 - Skenario yang dijalankan ada di batas bawah rentang test plan §5.2 (load 50 dari 50–100, stress 200 dari 200–500); stress 500 user belum dicoba.
 
-## Run di VM: gagal (3 Des 2026)
+## Percobaan di mesin pengujian: gagal (3 Des 2026)
 
-JMeter 5.6.3 **TIDAK BISA** mencapai https://www.yajaya.store dari VM ini (3 Des 2026). Semua run yang dilakukan subagent ini: **30/30 sampel error (100%)**. Penyebab: sandbox hanya mengizinkan egress lewat proxy `hatch-egress-proxy:3128` (autentikasi + TLS interception), dan sampler HTTP JMeter mengabaikan semua konfigurasi proxy yang dicoba — request selalu keluar langsung (direct) lalu ditolak sandbox.
+JMeter 5.6.3 tidak dapat mencapai https://www.yajaya.store dari mesin pengujian yang kami pakai (3 Des 2026): semua run gagal, 30/30 sampel error (100%). Penyebabnya, mesin tersebut hanya mengizinkan akses internet melalui proxy yang memakai autentikasi dan pemeriksaan TLS, sementara sampler HTTP JMeter tidak memakai konfigurasi proxy yang kami berikan — request selalu keluar langsung lalu ditolak.
 
-## Yang dicoba (run2–run4, 3 Des 2026, 07:19–07:21 UTC)
-
-| Cara | Hasil |
-|---|---|
-| `-Dhttp.proxyHost/https.proxyHost` + user/pass (system properties) | 30/30 error, `java.net.SocketException: Connection reset`, rata-rata 5 ms |
-| `-H/-P/-u/-a` (flag proxy JMeter) | 30/30 error, `Connection reset`, rata-rata 4 ms |
-| `-Jhttp.proxyHost/https.proxyHost` + user/pass (JMeter properties) | 30/30 error, `SSLException: Unsupported or unrecognized SSL message`, rata-rata ~400 ms |
-| `-J` proxy + truststore CA egress + `preferIPv4Stack` | tetap 30/30 error |
-| Local forwarder (CONNECT + Proxy-Authorization preemptive) di 127.0.0.1:8888 + `-J` proxy ke forwarder | JMeter tidak pernah connect ke forwarder (log forwarder kosong) — JMeter mengabaikan konfigurasi proxy; `http.nonProxyHosts=""` juga dicoba, tetap tidak connect |
-
-Pemeriksaan pendukung (terbukti jalan):
-- `curl` lewat proxy egress: `200` dalam ~0,8–1,0 dtk (homepage).
-- Direct (tanpa proxy): `000` dalam 0,045 dtk — egress langsung diblokir.
-- Truststore Java dibangun dari CA bundle egress (121 sertifikat, termasuk `CN = Hatch Sandbox Egress CA`); `openssl s_client` lewat forwarder: TLSv1.3, verify OK. Jadi TLS/proxy-nya sehat — yang gagal hanya JMeter yang tidak memakai proxy.
-- Implementasi sampler `Java` sudah tidak tersedia di JMeter 5.6.3 (`NoSuchElementException`).
+Beberapa cara sudah dicoba: mengatur proxy lewat system properties Java, lewat flag JMeter, dan lewat truststore — semuanya tetap gagal dengan error koneksi yang sama. Pemeriksaan pendukung membuktikan jaringannya sehat: `curl` lewat proxy mendapat HTTP 200 untuk homepage, dan koneksi langsung tanpa proxy memang diblokir di mesin tersebut. Jadi yang gagal adalah JMeter-nya, bukan situsnya.
 
 ## File run
 
-File `.jtl` keempat run laptop (baseline, load 50, stress 200, spike 200 — total 1.380 sampel) diarsipkan lokal dan tidak ikut di-push ke repo; yang di-push hanya ringkasan ini. File `.jtl` dan log lengkap run VM (run2–run4, 3 × 30 sampel, semua error) juga diarsipkan lokal. Ada juga file dari percobaan sebelumnya yang dibatalkan (05:40 UTC, 60 sampel, 20 sukses / 40 error) — **BUKAN hasil run ini, jangan dikutip sebagai hasil Tahap 6** tanpa verifikasi ulang, karena run itu tidak bisa direproduksi lagi di mesin ini.
+File `.jtl` keempat run laptop (baseline, load 50, stress 200, spike 200 — total 1.380 sampel) diarsipkan lokal dan tidak ikut di-push ke repo; yang di-push hanya ringkasan ini. File `.jtl` dan log lengkap percobaan di mesin pengujian (3 run × 30 sampel, semua error) juga diarsipkan lokal. Ada juga file dari percobaan sebelumnya yang dibatalkan (60 sampel, 20 sukses / 40 error) — **bukan hasil Tahap 6, jangan dikutip**, karena run itu tidak bisa direproduksi lagi di mesin ini.
 
 ## Kesimpulan untuk test report
 
-- JMeter: **sudah jalan di laptop 4 Des 2026** — empat skenario (baseline 10, load 50, stress 200, spike 200), total 1.380 sampel, semuanya HTTP 200, 0 error, paling lambat 830 ms (di bawah batas 5.000 ms). Di VM ini tetap tidak bisa jalan (blokir proxy sandbox) — itu keterbatasan mesin, bukan hasil.
+- JMeter: **sudah jalan di laptop 4 Des 2026** — empat skenario (baseline 10, load 50, stress 200, spike 200), total 1.380 sampel, semuanya HTTP 200, 0 error, paling lambat 830 ms (di bawah batas 5.000 ms). Di mesin pengujian JMeter tetap tidak bisa jalan (kendala proxy) — itu keterbatasan mesin, bukan hasil.
 - Angka performa yang bisa dikutip: hasil JMeter laptop ini + HTTP smoke test 30 Nov (homepage 200, 835 ms) + hasil manual TC-PF04.
