@@ -73,7 +73,7 @@ Konsekuensinya, defect yang dilaporkan di sini selalu disertai langkah reproduks
 
 - **Peramban:** Google Chrome.
 - **Dokumentasi Test Case & Bug Report:** Markdown.
-- **Alat Otomatis:** Cypress untuk E2E, Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST (direncanakan, Tahap 6).
+- **Alat Otomatis:** Cypress untuk E2E, Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST (Tahap 6, sudah dijalankan).
 
 ## 4. Plan Pengetesan (Sesuai ISO)
 
