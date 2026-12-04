@@ -4,17 +4,20 @@
 
 Pengujian website yajaya.store dilakukan sebagai tester eksternal
 (sudut pandang pelanggan) berdasarkan test plan di `02-test-plan/`.
-Eksekusi formal jalan 2–3 Des 2026: 6 test case oleh Willy (2 Des)
-dan 34 test case lewat browser (3 Des). Total yang direncanakan:
-**40 test case manual** dan **10 bug** yang sudah didokumentasikan
-sebelum eksekusi, plus **1 bug baru** yang ketemu saat eksekusi dan
-**3 bug baru** dari scan keamanan ZAP 4 Des 2026.
+Eksekusi formal jalan 2–4 Des 2026: 6 test case oleh Willy (2 Des),
+34 test case lewat browser (3 Des), dan 3 test case oleh user di
+browser sendiri (4 Des: TC-AX02, TC-L07, TC-L08). Total yang
+direncanakan: **40 test case manual** dan **10 bug** yang sudah
+didokumentasikan sebelum eksekusi, plus **1 bug baru** yang ketemu
+saat eksekusi, **3 bug baru** dari scan keamanan ZAP 4 Des 2026,
+dan **1 bug baru** dari pemeriksaan dashboard 4 Des 2026 (BUG-15).
 
 **Verdict: BELUM LAYAK RILIS** — tiga bug Major dari
 sebelumnya masih ada (BUG-01, BUG-02, BUG-03), ditambah satu regresi
 Major baru (BUG-11) dan tiga bug Major baru dari scan ZAP
 (BUG-12 s.d. BUG-14: header keamanan CSP, CORS, dan
-anti-clickjacking tidak dipasang): tombol "Pesan Sekarang" di
+anti-clickjacking tidak dipasang) plus satu bug Major baru dari
+pemeriksaan dashboard (BUG-15: form order terisi data dummy): tombol "Pesan Sekarang" di
 halaman produk kini
 mengarah ke halaman login, bukan ke WhatsApp, jadi jalur order utama
 dari halaman produk tertutup. Perlu diperbaiki dan di-retest dulu
@@ -40,33 +43,34 @@ Eksekusi formal 2–3 Des 2026 (40 test case):
 |---|---|
 | Test case direncanakan | 40 |
 | Test case dieksekusi | 40 |
-| Lolos (Pass) | 26 |
+| Lolos (Pass) | 28 |
 | Gagal (Fail) | 11 |
-| Blocked | 3 |
-| Persentase lolos | 65% (26 dari 40) |
+| Blocked | 1 |
+| Persentase lolos | 70% (28 dari 40) |
 
 Per kategori:
 
 | Kategori | Direncanakan | Lolos | Gagal | Blocked |
 |---|---|---|---|---|
-| Login & register | 9 | 6 | 0 | 3 |
+| Login & register | 9 | 8 | 0 | 1 |
 | Katalog & produk | 12 | 9 | 3 | 0 |
 | Sablon, galeri, blog | 9 | 4 | 5 | 0 |
 | Navigasi & konten | 7 | 4 | 3 | 0 |
 | Performa & aksesibilitas | 3 | 3 | 0 | 0 |
 
-Yang Blocked (3): TC-L07 dan TC-L08 (login dan dashboard — butuh
-sign-in akun tes "hansenfarm"; di browser yang dipakai eksekusi
-hanya ada akun pribadi yang tersimpan, dan akun itu tidak dipakai
-untuk testing) dan TC-L09 (butuh akun dengan peran berbeda, di luar
-sudut pandang pelanggan). TC-AX02 (responsif mobile) sudah lolos:
-dites 4 Des 2026 lewat Chrome DevTools di viewport 360×800 dan
-768×1024 — tampil rapi, tanpa scroll horizontal.
+Yang Blocked (1): TC-L09 (butuh akun dengan peran berbeda, di luar
+sudut pandang pelanggan). TC-L07 dan TC-L08 sudah lolos: dites 4 Des
+2026 oleh user di browser sendiri dengan akun tes hansenfarm — login
+berhasil, dashboard, tracking, form order 6 langkah, dan profil
+tampil. TC-L08 lolos sebagian: bagian invoice tidak bisa dites tanpa
+pesanan beneran. TC-AX02 (responsif mobile) juga sudah lolos: dites
+4 Des 2026 lewat Chrome DevTools di viewport 360×800 dan 768×1024
+— tampil rapi, tanpa scroll horizontal.
 
 
 ## 4. Ringkasan Bug
 
-Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru dari eksekusi dan 3 bug baru dari scan ZAP 4 Des 2026:
+Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru dari eksekusi, 3 bug baru dari scan ZAP 4 Des 2026, dan 1 bug baru dari pemeriksaan dashboard 4 Des 2026:
 
 | Bug | Temuan | Severity | Hasil retest |
 |---|---|---|---|
@@ -84,6 +88,7 @@ Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru dari eksekusi dan 
 | BUG-12 | Header Content-Security-Policy (CSP) tidak dipasang | Major | Baru, ketemu saat scan ZAP (4 Des 2026) |
 | BUG-13 | Konfigurasi CORS mengizinkan semua domain (Access-Control-Allow-Origin: *) | Major | Baru, ketemu saat scan ZAP (4 Des 2026) |
 | BUG-14 | Header Anti-clickjacking (X-Frame-Options) tidak dipasang | Major | Baru, ketemu saat scan ZAP (4 Des 2026) |
+| BUG-15 | Form order terisi data dummy (alamat + nomor WA) yang bukan dari profil | Major | Baru, ketemu saat pemeriksaan dashboard (TC-L08, 4 Des 2026) |
 
 BUG-11 ini regresi: di pengujian 20 Nov tombol yang sama masih
 mengarah ke WhatsApp. Link WhatsApp mengambang di halaman produk
@@ -146,24 +151,26 @@ jadi bagian ini tidak diisi dari hasil wawancara dan tidak dikarang.
 ## 7. Kesimpulan dan Rekomendasi
 
 - **Kesimpulan:** website belum layak rilis. Dari 40 test case,
-  26 lolos (65%), 11 gagal, 3 Blocked. Delapan dari sepuluh bug
+  28 lolos (70%), 11 gagal, 1 Blocked. Delapan dari sepuluh bug
   lama masih ada, dan ada satu regresi Major baru (BUG-11) plus tiga
-  bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14).
+  bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14) plus satu bug
+  Major baru dari pemeriksaan dashboard (BUG-15).
   Dua bug lama sudah tidak muncul lagi (BUG-09 footer, BUG-10 peta).
 - **Rekomendasi buat pemilik website** (urut dari yang paling
   mengganggu pelanggan dulu): perbaiki tombol "Pesan Sekarang"
   supaya kembali mengarah ke WhatsApp (BUG-11); perbaiki filter
   dan lightbox galeri (BUG-01, BUG-02); perbaiki kartu kategori
   Polo Shirt di Home supaya mengarah ke katalog, bukan ke halaman
-  login (BUG-03); pasang header keamanan CSP, CORS, dan
+  login (BUG-03); hapus data dummy yang terisi sendiri di form order
+  (BUG-15); pasang header keamanan CSP, CORS, dan
   anti-clickjacking (BUG-12 s.d. BUG-14). Setelah itu, lanjut ke
   BUG-04, BUG-05, dan BUG-06, lalu perbaiki artikel blog lama dan
   judul katalog dobel (BUG-07, BUG-08).
 - **Keterbatasan pengujian:** tidak ada pengujian API (§5.5 test
   plan); invoice dan tracking produksi belum bisa diuji tanpa
-  pesanan sungguhan; TC-L07/TC-L08 Blocked karena sign-in akun tes
-  tidak tersedia di browser eksekusi; TC-AX02 Blocked karena
-  viewport mobile tidak bisa diubah di browser eksekusi; JMeter
-  dan ZAP tidak bisa dijalankan di mesin ini (keduanya sudah
-  dijalankan di laptop — lihat §5); wawancara Blocked karena
-  belum ada narasumber.
+  pesanan sungguhan (jadi bagian invoice di TC-L08 tetap belum
+  terverifikasi); TC-L09 Blocked karena butuh akun dengan peran
+  berbeda, di luar sudut pandang pelanggan; JMeter dan ZAP tidak
+  bisa dijalankan di mesin ini (keduanya sudah dijalankan di
+  laptop — lihat §5); wawancara Blocked karena belum ada
+  narasumber.
