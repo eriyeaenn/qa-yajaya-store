@@ -1,4 +1,4 @@
-# Final Report
+# Test Report
 
 Folder ini berisi laporan akhir pengujian website yajaya.store.
 
