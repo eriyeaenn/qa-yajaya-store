@@ -102,16 +102,20 @@ tapi tombol utamanya tidak.
   sudah Pass (TC-K06). Catatan: hasil Cypress TC-K10 hanya
   memastikan link wa.me ada di halaman, bukan tombol
   "Pesan Sekarang"-nya — jadi hasil itu tidak membantah BUG-11.
-- **JMeter:** sudah jalan di laptop 4 Des 2026 09:22 WIB
-  (`jmeter -n -t yajaya-load.jmx -l hasil.jtl`): 10 pengguna,
-  ramp-up 10 detik, 3 halaman (Home, Katalog, Sablon) — 30 sampel,
-  semuanya HTTP 200, 0 error. Rata-rata 159 ms (Home 207 ms,
-  Katalog 95 ms, Sablon 177 ms), paling lambat 830 ms — semuanya
-  di bawah batas 5.000 ms (TC-PF04). Throughput 3,2 request/detik.
-  Catatan: ini baru baseline 10 pengguna; skenario load, stress,
-  dan spike di test plan §5.2 belum dijalankan. Di VM ini JMeter
-  tetap tidak bisa jalan (sampler HTTP-nya mengabaikan semua
-  konfigurasi proxy — 3 run × 30 sampel, semuanya error).
+- **JMeter:** sudah jalan di laptop 4 Des 2026 — empat skenario,
+  semuanya baca-saja (GET) ke Home, Katalog, Sablon; total 1.380
+  sampel, semuanya HTTP 200, 0 error, semuanya di bawah batas
+  5.000 ms (TC-PF04): baseline 10 user (30 sampel, rata-rata
+  159 ms, paling lambat 830 ms), load 50 user (150 sampel,
+  rata-rata 66 ms, paling lambat 583 ms), stress 200 user
+  (600 sampel, rata-rata 61 ms, paling lambat 423 ms), spike
+  200 user dalam 10 detik (600 sampel, rata-rata 61 ms, paling
+  lambat 443 ms; throughput 59,8 request/detik). Catatan: load
+  dan stress dijalankan di batas bawah rentang test plan §5.2
+  (50 dari 50–100, 200 dari 200–500); stress 500 user belum
+  dicoba. Di VM ini JMeter tetap tidak bisa jalan (sampler
+  HTTP-nya mengabaikan semua konfigurasi proxy — 3 run × 30
+  sampel, semuanya error).
 - **OWASP ZAP (DAST):** tidak jalan — tidak ada Docker di VM ini.
 - **HTTP smoke test:** 5 dari 5 lolos (30 Nov 2026 — homepage 200,
   835 ms). Hasil manual TC-PF04 juga mendukung: semua halaman HTTP
