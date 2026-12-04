@@ -138,7 +138,7 @@ Catatan: laporan ini adalah tugas kelompok. Setiap anggota harus tercatat sebaga
 |---|---|---|
 | Google Chrome, Mozilla Firefox, Microsoft Edge | Browser pengujian manual dan compatibility testing | Tersedia |
 | Cypress | Automation E2E: login, navigasi, katalog | Sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip) |
-| Apache JMeter | Performance testing: load, stress, spike | Gagal jalan di VM (proxy); load test dicatat sebagai keterbatasan |
+| Apache JMeter | Performance testing: load, stress, spike | Sudah dieksekusi di laptop 4 Des 2026 (30 sampel, 0 error, rata-rata 159 ms); gagal jalan di VM (proxy) |
 | OWASP ZAP | Security DAST: baseline scan, header keamanan, uji input | Belum dijalankan (tidak ada Docker di VM); panduan baseline sudah siap |
 | Node.js | HTTP smoke test (pengganti sementara saat Playwright gagal) | Tersedia, hasil 5/5 lolos |
 | GitHub | Repository laporan, 1 direktori, riwayat commit sebagai bukti progress | Tersedia, publik |
@@ -166,7 +166,7 @@ Strategi pengujian proyek ini mengikuti ISO/IEC/IEEE 29119-1:2022 (konsep) dan I
 | Performance | Apache JMeter | Load (50–100 user), stress (200–500 user), spike (lonjakan 10 ke 200 user); metrik response time, throughput, error rate |
 | Security DAST | OWASP ZAP | Baseline scan, pemeriksaan header keamanan HTTP, pemindaian pasif dan aktif pada halaman publik |
 
-Skrip otomatisasi dikerjakan di Tahap 6: Cypress sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip), JMeter gagal jalan di VM ini (proxy), dan ZAP belum dijalankan (tidak ada Docker). Hasil lengkapnya ada di test report §5.
+Skrip otomatisasi dikerjakan di Tahap 6: Cypress sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip), JMeter sudah dieksekusi di laptop 4 Des 2026 (30 sampel, 0 error, rata-rata 159 ms; gagal jalan di VM ini karena proxy), dan ZAP belum dijalankan (tidak ada Docker). Hasil lengkapnya ada di test report §5.
 
 ### 5.3 Karakteristik kualitas yang dinilai (ISO/IEC 25010:2023)
 
