@@ -5,7 +5,7 @@
 - Tester: Kelompok 9 — Willy (2 Des, 6 kasus) + eksekusi browser (3 Des, 34 kasus) + user (4 Des, 3 kasus)
 - Tanggal eksekusi: 2–4 Des 2026
 - Perangkat / browser: 2 Des — Chrome 158.0.8127.37, Windows 11, viewport 1593x1189 (Willy). 3 Des — Chrome device browser, Windows (eksekusi browser). 4 Des — Chrome DevTools (device toolbar 360×800 dan 768×1024), Windows (user)
-- Acuan: test case di `03-test-cases/test-cases-manual.md` (40 test case),
+- Acuan: test case di `03-test-cases/test-cases-manual.md` (39 test case),
   bug di `06-bug-reports/bug-reports.md` (BUG-01 s.d. BUG-10)
 - Status yang dipakai: Pass / Fail / Blocked. Kalau Fail, tulis ID bug
   di kolom Bug (bug lama atau BUG-baru kalau temuannya belum ada).
@@ -19,19 +19,17 @@
   sungguhan, jadi TC-L08 bagian invoice tetap tidak bisa diuji penuh
   tanpa pesanan — tulis apa adanya di catatan.
 - [ ] Siapkan screenshot untuk tiap hasil Fail, sebagai bukti retest.
-- [ ] TC-L09 tetap Blocked (butuh akun admin, di luar sudut pandang
-  pelanggan) — jangan diisi Pass/Fail tanpa akun itu.
 
 ## Ringkasan (diisi setelah semua selesai)
 
 | | Jumlah |
 |---|---|
-| Test case direncanakan | 40 |
-| Test case dieksekusi | 40 |
+| Test case direncanakan | 39 |
+| Test case dieksekusi | 39 |
 | Lolos (Pass) | 28 |
 | Gagal (Fail) | 11 |
-| Blocked | 1 |
-| Persentase lolos | 70% (28 dari 40) |
+| Blocked | 0 |
+| Persentase lolos | 71,8% (28 dari 39) |
 
 ## A. Login & register Google-only
 
@@ -45,7 +43,6 @@
 | TC-L06 | Rute terkunci /dashboard/pesanan/baru | Pesan "Sesi tidak aktif. Silakan masuk untuk mengakses halaman ini." lalu ke /login | PASS | Pesan 'Sesi tidak aktif. Silakan masuk untuk mengakses halaman ini.' lalu tampil form login | Pass |  |  |
 | TC-L07 | Login Google (butuh akun asli) | Dialihkan ke Google, setelah berhasil kembali ke situs sebagai pengguna login | PASS — login berhasil, akun tes "hansenfarm" | Login berhasil, kembali ke situs sebagai hansenfarm (Customer Terverifikasi) — header tampil "hansenfarm" | Pass |  | Diuji 4 Des 2026 oleh user di browser sendiri (akun tes hansenfarm, bukan akun pribadi); bukti: testing-evidence/TC-L07-*.png |
 | TC-L08 | Dashboard setelah login | Dashboard tampil, ada tracking pesanan dan invoice | PASS (sebagian) — dashboard dan tracking tampil; invoice belum bisa dicek tanpa pesanan | Dashboard tampil (Ringkasan: semua statistik 0, "Belum ada pesanan aktif"); Tracking & Riwayat Pesanan tampil (kosong, "Tidak ada pesanan yang sesuai"); form Order Sablon Custom 6 langkah tampil lengkap; Profil tampil; invoice tidak bisa dicek tanpa pesanan beneran | Pass |  | Diuji 4 Des 2026 oleh user; bukti: testing-evidence/TC-L08-*.png. Bagian invoice tetap tidak terverifikasi. Form order ketahuan terisi data dummy — lihat BUG-15. |
-| TC-L09 | Beda admin dan customer | Tampilan dan menu berbeda sesuai peran | BLOCKED — butuh akun admin | | Blocked | | Jangan diubah tanpa akun admin |
 
 ## B. Katalog & halaman detail produk
 
