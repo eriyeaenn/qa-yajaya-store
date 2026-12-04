@@ -4,12 +4,17 @@
 
 Pengujian website yajaya.store dilakukan sebagai tester eksternal
 (sudut pandang pelanggan) berdasarkan test plan di `02-test-plan/`.
-Total yang direncanakan: **40 test case manual** (`03-test-cases/`)
-dan **10 bug** yang sudah didokumentasikan (`06-bug-reports/`).
+Eksekusi formal jalan 2–3 Des 2026: 6 test case oleh Willy (2 Des)
+dan 34 test case lewat browser (3 Des). Total yang direncanakan:
+**40 test case manual** dan **10 bug** yang sudah didokumentasikan
+sebelum eksekusi, plus **1 bug baru** yang ketemu saat eksekusi.
 
-**Verdict: BELUM DITENTUKAN** — verdict akhir ditulis setelah
-eksekusi formal selesai dan hasilnya masuk log di
-`04-manual-testing/`.
+**Verdict: BELUM LAYAK RILIS** — tiga bug Major dari
+sebelumnya masih ada (BUG-01, BUG-02, BUG-03), ditambah satu regresi
+Major baru (BUG-11): tombol "Pesan Sekarang" di halaman produk kini
+mengarah ke halaman login, bukan ke WhatsApp, jadi jalur order utama
+dari halaman produk tertutup. Perlu diperbaiki dan di-retest dulu
+sebelum rilis.
 
 ## 2. Ruang Lingkup
 
@@ -20,80 +25,118 @@ eksekusi formal selesai dan hasilnya masuk log di
   yajaya.store di laporan ini.
 - Invoice dan timeline tracking produksi belum bisa diuji karena
   keduanya baru muncul setelah ada pesanan sungguhan.
-- Wawancara narasumber (Tahap 7) dan otomatisasi (Tahap 6) hasilnya
-  diisi di sini setelah dijalankan; kalau belum dapat narasumber,
-  ditulis `Blocked`, bukan dikarang.
+- Hasil otomatisasi (Tahap 6) ada di §5 dan hasil wawancara (Tahap 7)
+  ada di §6.
 
 ## 3. Ringkasan Hasil Eksekusi
 
-> ISI SETELAH EKSEKUSI 2–4 DES 2026. Angka di bawah ini contoh
-> format, bukan hasil.
+Eksekusi formal 2–3 Des 2026 (40 test case):
 
 | | Jumlah |
 |---|---|
 | Test case direncanakan | 40 |
-| Test case dieksekusi | _(diisi)_ |
-| Lolos (Pass) | _(diisi)_ |
-| Gagal (Fail) | _(diisi)_ |
-| Blocked | _(diisi)_ |
-| Persentase lolos | _(diisi)_ |
+| Test case dieksekusi | 40 |
+| Lolos (Pass) | 25 |
+| Gagal (Fail) | 11 |
+| Blocked | 4 |
+| Persentase lolos | 62,5% (25 dari 40) |
 
-Per kategori (diisi setelah eksekusi):
+Per kategori:
 
 | Kategori | Direncanakan | Lolos | Gagal | Blocked |
 |---|---|---|---|---|
-| Login & dashboard | _(diisi)_ | | | |
-| Katalog & produk | _(diisi)_ | | | |
-| Order via WhatsApp | _(diisi)_ | | | |
-| Lainnya | _(diisi)_ | | | |
+| Login & register | 9 | 6 | 0 | 3 |
+| Katalog & produk | 12 | 9 | 3 | 0 |
+| Sablon, galeri, blog | 9 | 4 | 5 | 0 |
+| Navigasi & konten | 7 | 4 | 3 | 0 |
+| Performa & aksesibilitas | 3 | 2 | 0 | 1 |
 
-Catatan: TC-L09 "Beda admin dan customer" masih berstatus Blocked
-di test case. Keputusan hapus atau dipertahankan belum dibuat —
-kalau dihapus, total test case jadi 39 dan angka di tabel ini
-ikut berubah.
+Yang Blocked (4): TC-L07 dan TC-L08 (login dan dashboard — butuh
+sign-in akun tes "hansenfarm"; di browser yang dipakai eksekusi
+hanya ada akun pribadi yang tersimpan, dan akun itu tidak dipakai
+untuk testing), TC-L09 (butuh akun dengan peran berbeda, di luar
+sudut pandang pelanggan), dan TC-AX02 (responsif mobile 360px dan
+768px — browser yang dipakai tidak bisa mengubah viewport, jadi
+mesti dites dari HP atau Chrome DevTools).
+
 
 ## 4. Ringkasan Bug
 
-10 bug sudah didokumentasikan sebelum eksekusi formal, lengkap
-dengan langkah reproduksi dan severity:
+Hasil retest 3 Des 2026 terhadap 10 bug lama, plus 1 bug baru:
 
-| Bug | Temuan | Severity |
-|---|---|---|
-| BUG-01 | Filter galeri tidak memfilter, malah membuka lightbox | Major |
-| BUG-02 | Lightbox galeri rusak: overlay tembus + caption salah | Major |
-| BUG-03 | Kategori Polo Shirt di Home mengarah ke halaman login, produk polo tidak ada | Major |
-| BUG-04 | Harga kategori Home tidak cocok dengan produk mana pun | Minor |
-| BUG-05 | Pencarian memakai substring mentah | Minor |
-| BUG-06 | Gambar produk ilustrasi SVG generik, ada yang salah bentuk | Minor |
-| BUG-07 | Artikel blog sudah lama, dari 2024 | Cosmetic |
-| BUG-08 | Judul halaman katalog dobel | Cosmetic |
-| BUG-09 | Footer "©2026YAJAYA STORE" tanpa spasi | Cosmetic |
-| BUG-10 | Iframe peta di /kontak tampil kosong | Minor (kandidat) |
+| Bug | Temuan | Severity | Hasil retest |
+|---|---|---|---|
+| BUG-01 | Filter galeri tidak memfilter, malah membuka lightbox | Major | Masih ada (TC-G01/G02/G04) |
+| BUG-02 | Lightbox galeri rusak: overlay tembus + caption salah | Major | Masih ada (TC-G03) |
+| BUG-03 | Kategori Polo Shirt di Home mengarah ke halaman login, produk polo tidak ada | Major | Masih ada (TC-NV01) |
+| BUG-04 | Harga kategori Home tidak cocok dengan produk mana pun | Minor | Masih ada (TC-NV02) |
+| BUG-05 | Pencarian memakai substring mentah | Minor | Masih ada (TC-K04) |
+| BUG-06 | Gambar produk ilustrasi SVG generik, ada yang salah bentuk | Minor | Masih ada (TC-K12) |
+| BUG-07 | Artikel blog sudah lama, dari 2024 | Cosmetic | Masih ada (TC-B02) |
+| BUG-08 | Judul halaman katalog dobel | Cosmetic | Masih ada (TC-NV03) |
+| BUG-09 | Footer "©2026YAJAYA STORE" tanpa spasi | Cosmetic | Sudah tidak muncul (TC-NV04 — footer kini "© 2026 YAJAYA STORE") |
+| BUG-10 | Iframe peta di /kontak tampil kosong | Minor (kandidat) | Sudah tidak muncul (TC-NV05 — peta tampil lengkap) |
+| BUG-11 | Tombol "Pesan Sekarang" di halaman produk mengarah ke /login, bukan WhatsApp | Major | Baru, ketemu saat eksekusi (TC-K10) |
 
-> ISI SETELAH RETEST 2–4 DES: kolom status retest per bug
-> (masih ada / sudah tidak muncul), ditambah bug baru kalau ada
-> yang ketemu saat eksekusi formal.
+BUG-11 ini regresi: di pengujian 20 Nov tombol yang sama masih
+mengarah ke WhatsApp. Link WhatsApp mengambang di halaman produk
+masih jalan ke wa.me, jadi pelanggan masih bisa order lewat situ —
+tapi tombol utamanya tidak.
 
 ## 5. Hasil Pengujian Otomatis
 
-> ISI SETELAH TAHAP 6 (30 Nov–2 Des).
-
-- Cypress E2E: _(belum dijalankan)_
-- JMeter: _(belum dijalankan)_
-- OWASP ZAP (DAST): _(belum dijalankan)_
-- HTTP smoke test: 5 dari 5 lolos (sudah jalan sebelum Tahap 6).
+- **Cypress E2E:** run pertama 3 Des 2026 14:46 WIB, 23 detik,
+  15 tes — 8 lolos, 1 gagal, 6 pending (di-skip). Yang lolos:
+  homepage, halaman login/register, /dashboard dilempar ke /login,
+  katalog 19 produk, search "denim", filter Hoodie, link wa.me di
+  halaman produk (hanya cek href-nya ada), dan rute /cart,
+  /checkout, /admin yang 404. Yang gagal cuma TC-K06 sortir harga,
+  dan itu masalah selector di skrip tes, bukan fiturnya: skrip lama
+  mengklik teks "Harga: Rendah ke Tinggi", padahal kontrol sortirnya
+  satu dropdown `<select>` dengan option bernilai `harga-asc`, dan
+  harga di halaman ditulis pakai spasi ("Rp 10.000", bukan
+  "Rp10.000"). Perbaikannya diterapkan 4 Des
+  (`cy.get('select').select('harga-asc')` + assert "Rp 10.000"),
+  lalu di-run ulang 4 Des 2026: **9 lolos, 0 gagal, 6 pending**,
+  16 detik — semua spec lolos. Secara manual, sortir harga juga
+  sudah Pass (TC-K06). Catatan: hasil Cypress TC-K10 hanya
+  memastikan link wa.me ada di halaman, bukan tombol
+  "Pesan Sekarang"-nya — jadi hasil itu tidak membantah BUG-11.
+- **JMeter:** tidak bisa dijalankan di VM ini — sampler HTTP-nya
+  mengabaikan semua konfigurasi proxy mesin ini (3 run × 30 sampel,
+  semuanya error), padahal situsnya sehat (dicek lewat curl, dapat
+  200). Ditulis di sini sebagai keterbatasan, bukan sebagai hasil
+  load. Kalau mau angka load sungguhan, jalankan file `.jmx`-nya di
+  laptop.
+- **OWASP ZAP (DAST):** tidak jalan — tidak ada Docker di VM ini.
+- **HTTP smoke test:** 5 dari 5 lolos (30 Nov 2026 — homepage 200,
+  835 ms). Hasil manual TC-PF04 juga mendukung: semua halaman HTTP
+  200 dan render sekitar 1–2 detik di desktop.
 
 ## 6. Wawancara
 
-> ISI SETELAH TAHAP 7 (30 Nov–2 Des). Narasumber masih dicari.
-> Kalau belum dapat, tulis `Blocked` di sini.
+**Blocked.** Sampai jendela Tahap 7 tutup (2 Des 2026) belum ada
+narasumber QA/tester berpengalaman minimal 3 tahun yang ditemukan,
+jadi bagian ini tidak diisi dari hasil wawancara dan tidak dikarang.
 
 ## 7. Kesimpulan dan Rekomendasi
 
-> DITULIS TERAKHIR, setelah semua hasil masuk.
-
-- Kesimpulan: _(diisi)_
-- Rekomendasi buat pemilik website: _(diisi, berdasarkan bug
-  Major dulu — BUG-01, BUG-02, BUG-03)_
-- Keterbatasan pengujian: _(diisi — API §5.5, invoice, tracking,
-  wawancara kalau Blocked)_
+- **Kesimpulan:** website belum layak rilis. Dari 40 test case,
+  25 lolos (62,5%), 11 gagal, 4 Blocked. Delapan dari sepuluh bug
+  lama masih ada, dan ada satu regresi Major baru (BUG-11).
+  Dua bug lama sudah tidak muncul lagi (BUG-09 footer, BUG-10 peta).
+- **Rekomendasi buat pemilik website** (urut dari yang paling
+  mengganggu pelanggan dulu): perbaiki tombol "Pesan Sekarang"
+  supaya kembali mengarah ke WhatsApp (BUG-11); perbaiki filter
+  dan lightbox galeri (BUG-01, BUG-02); perbaiki kartu kategori
+  Polo Shirt di Home supaya mengarah ke katalog, bukan ke halaman
+  login (BUG-03). Setelah itu, lanjut ke BUG-04, BUG-05, dan
+  BUG-06, lalu perbaiki artikel blog lama dan judul katalog dobel
+  (BUG-07, BUG-08).
+- **Keterbatasan pengujian:** tidak ada pengujian API (§5.5 test
+  plan); invoice dan tracking produksi belum bisa diuji tanpa
+  pesanan sungguhan; TC-L07/TC-L08 Blocked karena sign-in akun tes
+  tidak tersedia di browser eksekusi; TC-AX02 Blocked karena
+  viewport mobile tidak bisa diubah di browser eksekusi; JMeter
+  dan ZAP belum berhasil dijalankan di mesin ini; wawancara
+  Blocked karena belum ada narasumber.
