@@ -1,4 +1,4 @@
-# QA Planning
+# Test Plan
 
 Folder ini berisi rencana pengujian website yajaya.store.
 
