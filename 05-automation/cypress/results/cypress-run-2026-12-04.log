@@ -1,0 +1,72 @@
+
+DevTools listening on ws://127.0.0.1:42899/devtools/browser/b68dfe2e-7bfa-48ee-8058-b7255fe8c4a5
+
+================================================================================
+tput: No value for $TERM and no -T specified
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        14.5.4                                                                         │
+  │ Browser:        Electron 130 (headless)                                                        │
+  │ Node Version:   v24.22.1 (/usr/bin/node)                                                       │
+  │ Specs:          1 found (smoke.cy.js)                                                          │
+  │ Searched:       cypress/e2e/smoke.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  smoke.cy.js                                                                     (1 of 1)
+[2915:1204/082618.712324:ERROR:nss_util.cc(227)] Error initializing NSS with a persistent database (sql:/home/hatch/.pki/nssdb): NSS error code: -8126
+
+
+  yajaya.store — smoke E2E
+    ✓ TC-PF04: homepage 200 + judul YAJAYA tampil (2755ms)
+    ✓ TC-L01/TC-L02: halaman login & register hanya tombol Google (1199ms)
+    ✓ TC-L05: /dashboard tanpa login dilempar ke /login (1312ms)
+    ✓ TC-K01: katalog menampilkan 19 produk (2432ms)
+    ✓ TC-K03: search "denim" hanya Celana Denim (2000ms)
+    ✓ TC-K05: filter kategori Hoodie menghasilkan 1 produk (1366ms)
+    ✓ TC-K06: sortir harga rendah ke tinggi, pertama Rp 10.000 (1394ms)
+    - TC-SB01: kalkulator DTF Logo x3 = Rp30.000 (TODO: selector)
+    ✓ TC-K10: tombol Pesan Sekarang mengarah ke wa.me (hanya cek href, jangan klik kirim) (2465ms)
+    ✓ TC-NV06: /cart, /checkout, /admin menghasilkan 404 (288ms)
+    - TC-G01: filter galeri Komunitas (BUG-01)
+    - TC-G03: lightbox galeri Sablon Plastisol (BUG-02)
+    - TC-NV01: kartu Polo Shirt di Home (BUG-03)
+    - TC-K04: search "polo" (BUG-05)
+    - TC-NV05: peta di /kontak (BUG-10)
+
+
+  9 passing (17s)
+  6 pending
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        15                                                                               │
+  │ Passing:      9                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      6                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     16 seconds                                                                       │
+  │ Spec Ran:     smoke.cy.js                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+tput: No value for $TERM and no -T specified
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  smoke.cy.js                              00:16       15        9        -        6        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:16       15        9        -        6        -  
+
