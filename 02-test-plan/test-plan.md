@@ -168,6 +168,8 @@ Strategi pengujian proyek ini mengikuti ISO/IEC/IEEE 29119-1:2022 (konsep) dan I
 
 Skrip otomatisasi dikerjakan di Tahap 6: Cypress sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip), JMeter sudah dieksekusi di laptop 4 Des 2026 (30 sampel, 0 error, rata-rata 159 ms; gagal jalan di VM ini karena proxy), dan ZAP belum dijalankan (tidak ada Docker). Hasil lengkapnya ada di test report §5.
 
+Skenario JMeter ada di `05-automation/jmeter/`: `yajaya-load.jmx` (baseline 10 user), `yajaya-load-50.jmx` (load 50 user, ramp-up 50 detik), `yajaya-stress-200.jmx` (stress 200 user, ramp-up 100 detik), dan `yajaya-spike-200.jmx` (spike 200 user, ramp-up 10 detik).
+
 ### 5.3 Karakteristik kualitas yang dinilai (ISO/IEC 25010:2023)
 
 | Karakteristik | Prioritas | Cara dinilai |
