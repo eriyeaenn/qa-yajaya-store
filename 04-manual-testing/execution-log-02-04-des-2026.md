@@ -2,9 +2,9 @@
 
 - Website: yajaya.store (multi-halaman, 19 produk, login Google-only,
   order lewat WhatsApp, tanpa cart/checkout)
-- Tester: Kelompok 9 — Willy (2 Des, 6 kasus) + eksekusi browser (3 Des, 34 kasus)
+- Tester: Kelompok 9 — Willy (2 Des, 6 kasus) + eksekusi browser (3 Des, 34 kasus) + user (4 Des, 1 kasus)
 - Tanggal eksekusi: 2–4 Des 2026
-- Perangkat / browser: 2 Des — Chrome 158.0.8127.37, Windows 11, viewport 1593x1189 (Willy). 3 Des — Chrome device browser, Windows (eksekusi browser)
+- Perangkat / browser: 2 Des — Chrome 158.0.8127.37, Windows 11, viewport 1593x1189 (Willy). 3 Des — Chrome device browser, Windows (eksekusi browser). 4 Des — Chrome DevTools (device toolbar 360×800 dan 768×1024), Windows (user)
 - Acuan: test case di `03-test-cases/test-cases-manual.md` (40 test case),
   bug di `06-bug-reports/bug-reports.md` (BUG-01 s.d. BUG-10)
 - Status yang dipakai: Pass / Fail / Blocked. Kalau Fail, tulis ID bug
@@ -28,10 +28,10 @@
 |---|---|
 | Test case direncanakan | 40 |
 | Test case dieksekusi | 40 |
-| Lolos (Pass) | 25 |
+| Lolos (Pass) | 26 |
 | Gagal (Fail) | 11 |
-| Blocked | 4 |
-| Persentase lolos | 62,5% (25 dari 40) |
+| Blocked | 3 |
+| Persentase lolos | 65% (26 dari 40) |
 
 ## A. Login & register Google-only
 
@@ -96,7 +96,7 @@
 |---|---|---|---|---|---|---|---|
 | TC-PF03 | Load hero Home | Foto hero tampil cepat, tidak kosong gelap lama | _(tidak tercatat 20 Nov)_ | Foto hero tampil langsung saat load, tidak kosong gelap lama | Pass |  |  |
 | TC-PF04 | Load homepage | HTTP 200, <5 dtk di desktop | _(tidak tercatat 20 Nov; smoke 30 Nov: homepage 200, 835 ms)_ | Home dan semua halaman HTTP 200, render ~1–2 dtk di desktop | Pass |  |  |
-| TC-AX02 | Responsif mobile | Tampil rapi di viewport 360px dan 768px | BELUM DIUJI — wajib diuji terpisah | — | Blocked |  | Browser tidak bisa ubah viewport ke 360px/768px |
+| TC-AX02 | Responsif mobile | Tampil rapi di viewport 360px dan 768px | BELUM DIUJI — wajib diuji terpisah | Tampil rapi di 360×800 dan 768×1024 (Home, Katalog, halaman produk); tidak ada scroll horizontal, teks/tombol tidak kepotong; baris kategori Katalog bisa di-scroll ke samping | Pass |  | Diuji 4 Des 2026 oleh user lewat Chrome DevTools (device toolbar); bukti: testing-evidence/TC-AX02-*.png |
 
 ## Retest bug (BUG-01 s.d. BUG-10)
 
