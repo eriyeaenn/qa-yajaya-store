@@ -1,8 +1,9 @@
-# OWASP ZAP — baseline DAST (Tahap 6, DRAFT lokal, BELUM di-push)
+# OWASP ZAP — baseline DAST (Tahap 6)
 
 Sasaran: https://www.yajaya.store (situs milik Yajaya Store, objek laporan QA).
-Jenis: baseline scan = spider pasif + cek header/konfigurasi umum.
-TIDAK ada active attack, TIDAK ada login, TIDAK ada submit form.
+Jenis: baseline scan = spider + cek header/konfigurasi umum.
+Scan yang dijalankan lewat ZAP desktop (Automated Scan) mencakup active
+scan juga. TIDAK ada login, TIDAK ada submit form.
 
 ## Cara jalan (butuh Docker)
 
@@ -16,6 +17,12 @@ docker run --rm -v $(pwd):/zap/wrk:rw \
 Kalau tidak ada Docker: install ZAP desktop, jalankan "Automated Scan"
 dengan URL yang sama, lalu export HTML report.
 
+Yang dipakai di proyek ini: ZAP desktop 2.17.1 (Automated Scan), 4 Des 2026
+— Docker tidak dipakai karena instalasinya bisa memicu layar pemulihan
+BitLocker di laptop user. Laporan:
+[zap-baseline-report-2026-12-04.html](zap-baseline-report-2026-12-04.html),
+ringkasan: [ZAP-FINDINGS.md](ZAP-FINDINGS.md).
+
 ## Yang dicatat ke laporan (08-test-report / 06-bug-reports)
 
 - Alert level High/Medium saja yang jadi kandidat bug baru; Low/Informational
@@ -27,5 +34,5 @@ dengan URL yang sama, lalu export HTML report.
 
 ## Status
 
-- [ ] ZAP belum dijalankan (butuh Docker / install ZAP di mesin user)
-- [ ] Laporan baseline belum ada
+- [x] ZAP sudah dijalankan (ZAP desktop 2.17.1, Automated Scan, 4 Des 2026)
+- [x] Laporan baseline sudah ada ([zap-baseline-report-2026-12-04.html](zap-baseline-report-2026-12-04.html))
