@@ -267,8 +267,8 @@ Catatan: karena tim penguji adalah mahasiswa dan pemilik website adalah pihak ek
 | Peran | Nama / pihak | Persetujuan |
 |---|---|---|
 | Anggota kelompok 1 | Mohamad Taufik Wibowo (opikbtk) | Disetujui, 4 Desember 2026 |
-| Anggota kelompok 2 | Riyan Hidayat (eriyeaenn) |  |
-| Anggota kelompok 3 | Willy Saputro (willysappp) |  |
+| Anggota kelompok 2 | Riyan Hidayat (eriyeaenn) | Disetujui, 4 Desember 2026 |
+| Anggota kelompok 3 | Willy Saputro (willysappp) | Disetujui, 4 Desember 2026 |
 | Dosen pengampu Testing & QA | Asep Erlan Maulana, S.Kom., M.Kom. |  |
 | Pemilik website (Yajaya Store) | Pemilik toko (stakeholder eksternal, penerima rekomendasi) | Tidak diminta persetujuan formal — menerima laporan defect dan rekomendasi |
 
