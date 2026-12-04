@@ -1,4 +1,4 @@
-# Project Overview
+# Docs
 
 Folder ini berisi gambaran proyek pengujian website yajaya.store: inventaris website yang diuji (multi-halaman, 19 produk, login hanya Google, order lewat WhatsApp).
 
