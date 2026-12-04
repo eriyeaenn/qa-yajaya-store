@@ -63,7 +63,7 @@ Keenamnya tumpang tindih dengan label BB-ST/BB di file test
 case, karena grey-box memang gabungan: perilakunya diuji dari
 luar, tapi skenarionya disusun dari pengetahuan struktur di
 dalam. Bukti eksekusinya ada di log eksekusi formal
-(`execution-log-02-04-des-2026.md`).
+(`04-manual-testing/execution-log-02-04-des-2026.md`).
 
 ## 4. White-box (structure-based) — tidak dilakukan
 
