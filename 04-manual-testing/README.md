@@ -9,7 +9,7 @@ Manual testing di laporan ini memakai tiga keluarga teknik menurut ISO/IEC/IEEE 
 - [black-box-testing/](black-box-testing/) — pendekatan black-box, 33 test case
 - [grey-box-testing/](grey-box-testing/) — pendekatan grey-box, 6 test case
 - [white-box-testing/](white-box-testing/) — white-box tidak dilakukan (di luar sudut pandang laporan)
-- [execution-log-02-04-des-2026.md](execution-log-02-04-des-2026.md) — log eksekusi formal 40 test case (26 lolos, 11 gagal, 3 blocked)
+- [execution-log-02-04-des-2026.md](execution-log-02-04-des-2026.md) — log eksekusi formal 40 test case (28 lolos, 11 gagal, 1 blocked)
 - [execution-log-2026-12-02.md](execution-log-2026-12-02.md) — log harian 2 Des 2026 (6 test case oleh Willy Saputro)
 - [testing-evidence/](testing-evidence/) — screenshot bukti pengujian
 
