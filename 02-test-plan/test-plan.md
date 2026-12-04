@@ -137,9 +137,9 @@ Catatan: laporan ini adalah tugas kelompok. Setiap anggota harus tercatat sebaga
 | Tool | Kegunaan | Status |
 |---|---|---|
 | Google Chrome, Mozilla Firefox, Microsoft Edge | Browser pengujian manual dan compatibility testing | Tersedia |
-| Cypress | Automation E2E: login, navigasi, katalog | Rencana (Tahap 6), belum dieksekusi |
-| Apache JMeter | Performance testing: load, stress, spike | Rencana test case (Tahap 6), belum dieksekusi |
-| OWASP ZAP | Security DAST: baseline scan, header keamanan, uji input | Rencana (Tahap 6), belum dieksekusi |
+| Cypress | Automation E2E: login, navigasi, katalog | Sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip) |
+| Apache JMeter | Performance testing: load, stress, spike | Gagal jalan di VM (proxy); load test dicatat sebagai keterbatasan |
+| OWASP ZAP | Security DAST: baseline scan, header keamanan, uji input | Belum dijalankan (tidak ada Docker di VM); panduan baseline sudah siap |
 | Node.js | HTTP smoke test (pengganti sementara saat Playwright gagal) | Tersedia, hasil 5/5 lolos |
 | GitHub | Repository laporan, 1 direktori, riwayat commit sebagai bukti progress | Tersedia, publik |
 | Google Sheets / Markdown | Log eksekusi dan pencatatan defect | Tersedia |
@@ -166,7 +166,7 @@ Strategi pengujian proyek ini mengikuti ISO/IEC/IEEE 29119-1:2022 (konsep) dan I
 | Performance | Apache JMeter | Load (50–100 user), stress (200–500 user), spike (lonjakan 10 ke 200 user); metrik response time, throughput, error rate |
 | Security DAST | OWASP ZAP | Baseline scan, pemeriksaan header keamanan HTTP, pemindaian pasif dan aktif pada halaman publik |
 
-Skrip otomatisasi direncanakan di Tahap 6 dan belum dieksekusi. Hasil eksekusinya akan diisi di test report setelah dijalankan.
+Skrip otomatisasi dikerjakan di Tahap 6: Cypress sudah dieksekusi 4 Des 2026 (9 dari 15 tes lolos, 0 gagal, 6 di-skip), JMeter gagal jalan di VM ini (proxy), dan ZAP belum dijalankan (tidak ada Docker). Hasil lengkapnya ada di test report §5.
 
 ### 5.3 Karakteristik kualitas yang dinilai (ISO/IEC 25010:2023)
 
@@ -206,7 +206,7 @@ Deadline pengumpulan laporan: **Sabtu, 5 Desember 2026**. Aturan pacing dari dos
 | Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–4 Des 2026 | Selesai (Cypress jalan 4 Des 2026; JMeter/ZAP keterbatasan) |
 | Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Ditunda (belum ada narasumber; lihat test report §6) |
 | Eksekusi formal test case + retest | 2–3 Des 2026 | Selesai (2–3 Des 2026; 25 lolos, 11 gagal, 4 Blocked) |
-| Finalisasi laporan + push terakhir | 4–5 Des 2026 | Selesai (4 Des 2026) |
+| Finalisasi laporan + push terakhir | 4–5 Des 2026 | Berjalan |
 
 Jadwal di atas adalah rencana. Kalau wawancara belum dapat narasumber, bagian yang tertunda dicatat sebagai belum dilakukan atau `Blocked` di laporan, bukan diisi dengan hasil karangan.
 
