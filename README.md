@@ -4,6 +4,27 @@ Laporan tugas Testing & QA: pengujian website katalog kaos polos dan sablon DTF 
 
 Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurnal yang dipakai terbit 2022–2026, lengkapnya di [01-references/standards-journals.md](01-references/standards-journals.md).
 
+## Tujuan dan Ruang Lingkup Pengujian
+
+### Tujuan Pengujian
+
+1. Memastikan fungsionalitas utama website yajaya.store berjalan sesuai dengan ekspektasi dan kebutuhan pelanggan.
+2. Mengidentifikasi cacat perangkat lunak (*bug*), ketidaksesuaian antarmuka (UI/UX), maupun kendala teknis lainnya yang dapat memengaruhi pengalaman pelanggan.
+3. Memberikan laporan hasil pengujian yang terstruktur beserta rekomendasi perbaikan guna meningkatkan kualitas website.
+
+### Ruang Lingkup Pengujian (Test Scope)
+
+Pengujian difokuskan pada modul-modul utama yang dapat diakses oleh pengunjung (*guest*) maupun pelanggan terdaftar (*registered user*), antara lain:
+
+- Modul Autentikasi (Login dan Registrasi lewat Google).
+- Modul Katalog, Kategori, Pencarian, Filter, dan Sortir Produk.
+- Modul Sablon Custom dan Kalkulator Harga DTF.
+- Modul Galeri, Blog, dan Navigasi.
+- Modul Dashboard Pelanggan (Ringkasan Akun, Tracking Pesanan, Order Sablon Custom, Profil Pengguna).
+- Pengujian Antarmuka (UI/UX) dan Responsivitas pada berbagai ukuran layar (Desktop & Mobile).
+
+Di luar ruang lingkup: admin (di luar sudut pandang pelanggan), keranjang belanja dan checkout (tidak ada di website — rute `/cart` dan `/checkout` menghasilkan 404), invoice (baru muncul setelah pesanan sungguhan), pengujian API fungsional (tidak ada endpoint API publik), dan white-box testing (tidak ada akses ke source code).
+
 ## 📋 Identitas Penyusun
 
 ### Anggota Kelompok
@@ -28,6 +49,7 @@ Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurn
 
 ## Daftar Isi
 
+- [Tujuan dan Ruang Lingkup Pengujian](#tujuan-dan-ruang-lingkup-pengujian)
 - [1. Profil Objek Uji](#1-profil-objek-uji)
 - [2. Sudut Pandang Pengujian](#2-sudut-pandang-pengujian)
 - [3. Alasan Pemilihan Metode](#3-alasan-pemilihan-metode)
