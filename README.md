@@ -119,7 +119,7 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 - **Test plan:** selesai, mengikuti inventaris terbaru.
 - **Test case manual:** 40 test case, eksekusi formal selesai 2–3 Des 2026: 25 lolos, 11 gagal, 4 Blocked (62,5%).
 - **Bug report:** 11 bug sudah didokumentasikan (BUG-01 sampai BUG-11), lengkap dengan langkah reproduksi, severity, dan priority — 4 Major, 4 Minor, 3 Cosmetic.
-- **Test otomatis:** HTTP smoke test 5 dari 5 lolos. Cypress E2E sudah jalan (4 Des 2026): 9 dari 15 tes lolos, 0 gagal, 6 di-skip. JMeter tidak bisa jalan di VM (proxy) dan ZAP belum jalan (tidak ada Docker) — keduanya dicatat sebagai keterbatasan di test report.
+- **Test otomatis:** HTTP smoke test 5 dari 5 lolos. Cypress E2E sudah jalan (4 Des 2026): 9 dari 15 tes lolos, 0 gagal, 6 di-skip. JMeter sudah jalan di laptop (4 Des 2026): 30 sampel, 0 error, rata-rata 159 ms. ZAP belum jalan (tidak ada Docker) — dicatat sebagai keterbatasan di test report.
 - **Dashboard:** sudah diuji dengan akun Google (akun tes 'hansenfarm') — menu, statistik, form order 6 langkah, dan tracking sudah diperiksa. Yang belum bisa diuji: timeline tracking produksi dan invoice, karena keduanya baru muncul setelah ada pesanan.
 - **Wawancara:** belum ada narasumber (Blocked di test report §6; dikerjakan menyusul setelah laporan ini). Panduan wawancara sudah siap; transkrip akan diisi setelah wawancara nyata (Tahap 7).
 
