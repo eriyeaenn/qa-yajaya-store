@@ -233,7 +233,21 @@ Tautan langsung ke file-file utama:
 
 ## 7. Menjalankan Test Otomatis
 
-Test otomatis di proyek ini dijalankan di Tahap 6: Cypress untuk E2E (sudah jalan, 9 dari 15 tes lolos), Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST. Panduan instalasi dan eksekusi ada di folder masing-masing (05-automation/). HTTP smoke test (Node) sudah jalan dengan hasil 5 dari 5 lolos dan akan dijalankan ulang setelah ada perubahan.
+Test otomatis di proyek ini dijalankan di Tahap 6, pakai tiga tools utama plus satu smoke test. Semua skrip dan hasilnya ada di folder [05-automation/](05-automation/); rangkuman hasil lengkapnya ada di test report §5.
+
+| Tool | Yang diuji | Hasil | Skrip & hasil |
+|---|---|---|---|
+| **Cypress** (E2E) | Alur utama dari browser: buka halaman, klik tombol, sortir, cek harga | 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026) | [smoke.cy.js](05-automation/cypress/e2e/smoke.cy.js) · [CYPRESS-FINDINGS.md](05-automation/cypress/results/CYPRESS-FINDINGS.md) |
+| **Apache JMeter** (Performance) | Beban di Home, Katalog, dan Sablon | 4 skenario, 1.380 sampel, 0 error, paling lambat 830 ms (laptop, 4 Des 2026) | [skenario .jmx](05-automation/jmeter/) · [JMETER-FINDINGS.md](05-automation/jmeter/results/JMETER-FINDINGS.md) |
+| **OWASP ZAP** (Security / DAST) | Kerentanan umum: header keamanan, CORS, clickjacking | 6 alert, 0 High, 3 Medium jadi BUG-12 s.d. BUG-14 (4 Des 2026) | [ZAP-FINDINGS.md](05-automation/security-dast/ZAP-FINDINGS.md) · [laporan HTML](05-automation/security-dast/zap-baseline-report-2026-12-04.html) |
+| **HTTP smoke test** (Node) | 5 halaman utama merespons HTTP 200 | 5 dari 5 lolos (30 Nov 2026) | Hasilnya di test report §5 |
+
+### Cara menjalankan ulang
+
+- **Cypress:** dari folder `05-automation/`, jalankan `npx cypress run`. Skripnya di `cypress/e2e/smoke.cy.js`.
+- **JMeter:** buka file `.jmx` di `05-automation/jmeter/` dengan JMeter 5.6.3 di laptop (tidak bisa jalan di VM ini karena proxy). Skenarionya: baseline 10 user, load 50, stress 200, spike 200.
+- **ZAP:** pakai ZAP desktop 2.17.1 (bukan Docker — Docker berisiko memicu layar pemulihan BitLocker), Automated Scan tanpa login. Panduannya di [security-dast/zap-baseline.md](05-automation/security-dast/zap-baseline.md).
+- **HTTP smoke test:** dijalankan ulang setelah ada perubahan di website.
 
 ## 8. Jadwal (Timeline)
 
