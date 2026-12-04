@@ -94,7 +94,7 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 
 1. Inventaris website yang diuji (multi-halaman, 19 produk, login Google-only, order via WhatsApp).
 2. Susun test plan: tujuan, ruang lingkup, kriteria masuk/keluar, jadwal, dan risiko.
-3. Rancang 40 test case manual (login, katalog, sablon, galeri, blog, navigasi, performa, aksesibilitas).
+3. Rancang 39 test case manual (login, katalog, sablon, galeri, blog, navigasi, performa, aksesibilitas).
 4. Jalankan eksekusi formal manual (2–3 Des 2026) dan pengujian otomatis (Cypress E2E, JMeter, ZAP).
 5. Catat hasil aktual di log eksekusi, bukti (screenshot), dan defect di bug report.
 6. Retest bug yang sudah diperbaiki, lalu susun laporan akhir dengan verdict.
@@ -103,7 +103,7 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 
 | Metode | Yang diuji | Test case |
 | --- | --- | --- |
-| **Black-box** (metode utama) | Perilaku website dari sisi pelanggan: login, katalog, pencarian, filter, sortir, detail produk, kalkulator DTF, galeri, blog, navigasi — skenario positif & negatif, *equivalence partitioning*, *boundary value analysis*, *decision table*, *state transition* | 33 test case |
+| **Black-box** (metode utama) | Perilaku website dari sisi pelanggan: login, katalog, pencarian, filter, sortir, detail produk, kalkulator DTF, galeri, blog, navigasi — skenario positif & negatif, *equivalence partitioning*, *boundary value analysis*, *decision table*, *state transition* | 32 test case |
 | **Experience-based** | Error guessing & exploratory: menebak di mana kemungkinan salahnya dari pengalaman tester | 7 test case |
 | **Grey-box** | Alur yang disusun dari pengetahuan sebagian struktur internal (peta rute, struktur dashboard, sitemap) | 6 test case (tumpang tindih dengan black-box) |
 | **White-box** | Struktur kode dan jalur logika — **tidak dilakukan** (di luar sudut pandang pelanggan) | 0 |
@@ -111,13 +111,13 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 
 **Jenis pengujian per karakteristik kualitas (ISO 25010:2023):** functional suitability, interaction capability, reliability (prioritas tinggi), performance efficiency, security (prioritas sedang). Maintainability, flexibility, dan safety tidak dinilai karena butuh akses kode dan infrastruktur.
 
-> **Yang masih tertahan:** TC-L09 (butuh akun admin), wawancara (Blocked — belum ada narasumber), JMeter (tidak jalan di VM karena proxy).
+> **Yang masih tertahan:** wawancara (Blocked — belum ada narasumber), JMeter (tidak jalan di VM karena proxy).
 
 ## 5. Status Proyek
 
 - **Inventaris website:** selesai. Website multi-halaman, 19 produk, login Google-only, order lewat WhatsApp.
 - **Test plan:** selesai, mengikuti inventaris terbaru.
-- **Test case manual:** 40 test case, eksekusi formal selesai 2–4 Des 2026: 28 lolos, 11 gagal, 1 Blocked (70%).
+- **Test case manual:** 39 test case, eksekusi formal selesai 2–4 Des 2026: 28 lolos, 11 gagal, 0 Blocked (71,8%).
 - **Bug report:** 15 bug sudah didokumentasikan (BUG-01 sampai BUG-15), lengkap dengan langkah reproduksi, severity, dan priority — 8 Major, 4 Minor, 3 Cosmetic.
 - **Test otomatis:** HTTP smoke test 5 dari 5 lolos. Cypress E2E sudah jalan (4 Des 2026): 9 dari 15 tes lolos, 0 gagal, 6 di-skip. JMeter sudah jalan di laptop (4 Des 2026): baseline 10 user, load 50, stress 200, dan spike 200 — 1.380 sampel, 0 error, paling lambat 830 ms. ZAP sudah jalan di laptop (4 Des 2026): 6 alert, 0 High, 3 Medium jadi BUG-12 s.d. BUG-14.
 - **Dashboard:** sudah diuji dengan akun Google (akun tes 'hansenfarm') — menu, statistik, form order 6 langkah, dan tracking sudah diperiksa. Yang belum bisa diuji: timeline tracking produksi dan invoice, karena keduanya baru muncul setelah ada pesanan.
@@ -127,7 +127,7 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 
 Eksekusi formal selesai 2–4 Desember 2026, hasilnya seperti ini:
 
-- **Test case manual:** 40 dieksekusi — 28 lolos, 11 gagal, 1 Blocked (70% lolos). Yang Blocked: TC-L09 (butuh akun dengan peran berbeda, di luar sudut pandang pelanggan). TC-L08 lolos sebagian — bagian invoice tidak bisa dites tanpa pesanan beneran.
+- **Test case manual:** 39 dieksekusi — 28 lolos, 11 gagal, 0 Blocked (71,8% lolos). Tidak ada yang Blocked — TC-L09 dihapus dari daftar (butuh akun admin, di luar sudut pandang pelanggan). TC-L08 lolos sebagian — bagian invoice tidak bisa dites tanpa pesanan beneran.
 - **Bug:** 15 bug sudah didokumentasikan — 8 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang"), 3 bug baru dari scan ZAP 4 Des 2026 (BUG-12 s.d. BUG-14, header keamanan), dan 1 bug baru dari pemeriksaan dashboard 4 Des 2026 (BUG-15, form order terisi data dummy).
 - **Test otomatis:** Cypress E2E 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026). HTTP smoke test 5 dari 5 lolos. JMeter dan ZAP sudah jalan di laptop (4 Des 2026) — rinciannya di test report §5.
 - **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11) dan 3 bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14). Rincian lengkapnya ada di `08-test-report/test-report.md`.
@@ -150,13 +150,13 @@ qa-yajaya-store/
 │   └── test-plan.md                        # Test plan
 ├── 03-test-cases/
 │   ├── README.md
-│   └── test-cases-manual.md                # Test case manual (40 test case)
+│   └── test-cases-manual.md                # Test case manual (39 test case)
 ├── 04-manual-testing/
 │   ├── README.md                           # Pendekatan + ringkasan manual testing
-│   ├── black-box-testing/                  # Pendekatan black-box (33 test case)
+│   ├── black-box-testing/                  # Pendekatan black-box (32 test case)
 │   ├── grey-box-testing/                   # Pendekatan grey-box (6 test case)
 │   ├── white-box-testing/                  # White-box tidak dilakukan
-│   ├── execution-log-02-04-des-2026.md     # Log eksekusi formal 40 test case
+│   ├── execution-log-02-04-des-2026.md     # Log eksekusi formal 39 test case
 │   ├── execution-log-2026-12-02.md         # Log harian 2 Des 2026
 │   └── testing-evidence/                   # Screenshot bukti pengujian
 ├── 05-automation/
@@ -182,7 +182,7 @@ Klik tautan di bawah untuk langsung membuka folder yang dicari, tanpa menelusuri
 - [00-docs](00-docs) — inventaris website (multi-halaman, 19 produk, login Google-only)
 - [01-references](01-references) — standar ISO/IEEE 29119 & 25010, jurnal 2022–2026
 - [02-test-plan](02-test-plan) — test plan: tujuan, ruang lingkup, jadwal, kriteria, risiko
-- [03-test-cases](03-test-cases) — test case manual (40 test case)
+- [03-test-cases](03-test-cases) — test case manual (39 test case)
 - [04-manual-testing](04-manual-testing) — pendekatan black-box/grey-box/white-box, log eksekusi, bukti (screenshot)
 - [05-automation](05-automation) — skrip Cypress E2E, JMeter, panduan ZAP, dan hasil run
 - [06-bug-reports](06-bug-reports) — laporan bug (BUG-01 s.d. BUG-11) dan retest
