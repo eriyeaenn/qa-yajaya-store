@@ -1,4 +1,4 @@
-# Standards & References
+# References
 
 Folder ini berisi daftar acuan standar dan jurnal yang dipakai laporan ini. Semua referensi terbit 2022–2026.
 
