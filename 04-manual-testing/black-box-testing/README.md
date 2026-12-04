@@ -9,4 +9,4 @@ Tekniknya: Equivalence Partitioning (EP), Boundary Value Analysis (BVA), dan Sta
 - ST: TC-L05 dan TC-L06 (rute /dashboard tanpa login dilempar ke /login), TC-L07 (login Google lalu kembali ke situs).
 - Sisanya: TC-L01–TC-L04, TC-L08, TC-L09, TC-K02, TC-K06–TC-K11, TC-SB03, TC-G04, TC-B01, TC-NV01, TC-NV05–TC-NV07, plus tiga test case performa dan aksesibilitas (TC-PF03, TC-PF04, TC-AX02) yang diamati dari luar juga.
 
-Total 33 dari 40 test case. Kolom Teknik di file test case (`../../04-Test-Cases/test-cases-manual.md`) menandai masing-masing dengan BB, BB-EP, BB-BVA, atau BB-ST.
+Total 33 dari 40 test case. Kolom Teknik di file test case (`../../03-test-cases/test-cases-manual.md`) menandai masing-masing dengan BB, BB-EP, BB-BVA, atau BB-ST.
