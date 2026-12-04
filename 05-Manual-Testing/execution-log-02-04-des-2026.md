@@ -5,8 +5,8 @@
 - Tester: Kelompok 9 — Willy (2 Des, 6 kasus) + eksekusi browser (3 Des, 34 kasus)
 - Tanggal eksekusi: 2–4 Des 2026
 - Perangkat / browser: 2 Des — Chrome 158.0.8127.37, Windows 11, viewport 1593x1189 (Willy). 3 Des — Chrome device browser, Windows (eksekusi browser)
-- Acuan: test case di `03-test-cases/test-cases-manual.md` (40 test case),
-  bug di `06-bug-reports/bug-reports.md` (BUG-01 s.d. BUG-10)
+- Acuan: test case di `04-Test-Cases/test-cases-manual.md` (40 test case),
+  bug di `07-Bug-Reports/bug-reports.md` (BUG-01 s.d. BUG-10)
 - Status yang dipakai: Pass / Fail / Blocked. Kalau Fail, tulis ID bug
   di kolom Bug (bug lama atau BUG-baru kalau temuannya belum ada).
 
