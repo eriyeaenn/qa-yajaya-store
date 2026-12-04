@@ -1,4 +1,4 @@
-// Cypress E2E smoke — yajaya.store (Tahap 6, DRAFT lokal, BELUM di-push)
+// Cypress E2E smoke — yajaya.store (Tahap 6)
 // Tiap tes memetakan ke test case manual di 03-test-cases/test-cases-manual.md.
 // Yang manualnya PASS -> di-assert. Yang manualnya FAIL -> it.skip + BUG.
 // Dijalankan: npx cypress run --spec cypress/e2e/smoke.cy.js
@@ -46,10 +46,13 @@ describe('yajaya.store — smoke E2E', () => {
     cy.get('a[href*="/produk/"]').should('have.length', 1);
   });
 
-  it('TC-K06: sortir harga rendah ke tinggi, pertama Rp10.000', () => {
+  it('TC-K06: sortir harga rendah ke tinggi, pertama Rp 10.000', () => {
     cy.visit('/katalog');
-    cy.contains('Harga: Rendah ke Tinggi').click({ force: true });
-    cy.contains('Rp10.000').should('be.visible');
+    // Kontrol sortir adalah satu dropdown <select> (bukan tombol):
+    // option "Harga: Rendah ke Tinggi" bernilai harga-asc
+    // (dicek live 4 Des 2026 dari HTML /katalog).
+    cy.get('select').select('harga-asc');
+    cy.contains('Rp 10.000').should('be.visible');
   });
 
   // TC-SB01 (manual PASS, tapi selector jumlah/ukuran di /sablon belum
