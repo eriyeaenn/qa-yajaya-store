@@ -64,6 +64,6 @@ Teknik: BB=black-box (EP/BVA/Decision Table/State Transition), EB=experience-bas
 |---|---|---|
 | TC-PF03 | Load hero Home | Foto hero tampil cepat, tidak kosong gelap lama |
 | TC-PF04 | Load homepage | HTTP 200, <5 dtk di desktop |
-| TC-AX02 | Responsif mobile | BELUM DIUJI — wajib diuji terpisah (viewport 360px, 768px) |
+| TC-AX02 | Responsif mobile | Tampil rapi di viewport 360px dan 768px, tanpa scroll horizontal dan tanpa elemen kepotong (Pass, 4 Des 2026) |
 
 Total: 40 test case (A 9 + B 12 + C 9 + D 7 + E 3, sebagian sudah dieksekusi saat inventaris 20 Nov 2026). Jalankan ulang secara formal dan catat Hasil Aktual + Status (Pass/Fail/Blocked) + ID bug bila Fail.
