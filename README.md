@@ -2,7 +2,7 @@
 
 Laporan tugas Testing & QA: pengujian website katalog kaos polos dan sablon DTF satuan milik Yajaya Store, Parung, Bogor. Pengujian dilakukan murni dari sudut pandang pelanggan (external / customer perspective): semua yang diuji adalah antarmuka pengguna, alur bisnis, perilaku HTTP dan performa, serta validasi input dari luar. Pengujian white-box belum dapat dilakukan karena kelompok tidak memperoleh akses ke source code backend. Oleh karena itu, pengujian yang telah dilakukan pada tahap ini berfokus pada black-box testing dari sisi pelanggan. Keterbatasan white-box testing akan dicatat dalam laporan dan dikonsultasikan kepada dosen/pihak terkait.
 
-Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurnal yang dipakai terbit 2022–2026, lengkapnya di [01-references/standards-journals.md](01-references/standards-journals.md).
+Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurnal yang dipakai terbit 2022–2026, lengkapnya di [02-Standards-References/standards-journals.md](02-Standards-References/standards-journals.md).
 
 ## 📋 Identitas Penyusun
 
@@ -55,7 +55,7 @@ Website yang diuji adalah website multi-halaman: Home, Katalog, Sablon, Galeri, 
 Pengujian di proyek ini dilakukan sebagai **tester dari sisi pelanggan**. Artinya:
 
 - Yang diuji adalah apa yang dilihat dan dilakukan pembeli: membuka halaman, mencari produk, memilih warna dan ukuran, menghitung harga sablon, mengklik tombol, dan mencoba login.
-- Yang **tidak** diuji adalah kode sumber, database, API internal, dan unit test di level kode. White-box testing dan code-level unit testing dinyatakan **out-of-scope** di [02-test-plan/test-plan.md](02-test-plan/test-plan.md).
+- Yang **tidak** diuji adalah kode sumber, database, API internal, dan unit test di level kode. White-box testing dan code-level unit testing dinyatakan **out-of-scope** di [03-QA-Planning/test-plan.md](03-QA-Planning/test-plan.md).
 
 Konsekuensinya, defect yang dilaporkan di sini selalu disertai langkah reproduksi dari antarmuka pengguna, bukan dari baris kode. Kalau sebuah masalah hanya bisa dibuktikan dengan membaca kode, masalah itu tidak dilaporkan sebagai bug di laporan ini.
 
@@ -89,9 +89,9 @@ Konsekuensinya, defect yang dilaporkan di sini selalu disertai langkah reproduks
 Eksekusi formal selesai 2–3 Desember 2026, hasilnya seperti ini:
 
 - **Test case manual:** 40 dieksekusi — 25 lolos, 11 gagal, 4 Blocked (62,5% lolos). Yang Blocked: TC-L07 dan TC-L08 (login dan dashboard, butuh sign-in akun tes yang tidak tersedia di browser eksekusi), TC-L09, dan TC-AX02 (viewport mobile).
-- **Bug:** 11 bug sudah didokumentasikan — 4 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang").
+- **Bug:** 11 bug sudah didokumentasikan — 4 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `07-Bug-Reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang").
 - **Test otomatis:** Cypress E2E 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026). HTTP smoke test 5 dari 5 lolos. JMeter dan ZAP dicatat sebagai keterbatasan (lihat test report §5).
-- **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11). Rincian lengkapnya ada di `08-test-report/test-report.md`.
+- **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11). Rincian lengkapnya ada di `09-Final-Report/test-report.md`.
 
 > Catatan: laporan ini disusun sebagai tugas kuliah Testing & QA; semua temuan berasal dari pengujian langsung di website yajaya.store dari sudut pandang pelanggan, tanpa akses ke source code.
 
@@ -100,38 +100,51 @@ Eksekusi formal selesai 2–3 Desember 2026, hasilnya seperti ini:
 ```
 qa-yajaya-store/
 ├── README.md
-├── 00-docs/
-│   └── site-inventory-2026-11-20.md        # Inventaris website (multi-halaman, 19 produk, login)
-├── 01-references/
-│   └── standards-journals.md               # Standar ISO/IEEE & jurnal 2022–2026
-├── 02-test-plan/
-│   └── test-plan.md                        # Test plan
-├── 03-test-cases/
-│   └── test-cases-manual.md                # Test case manual (40 test case)
-├── 04-manual-testing/
-│   └── README.md                           # Hasil eksekusi testing manual
-├── 05-automation/
+├── 01-Project-Overview/
 │   ├── README.md
-│   ├── cypress/                            # (direncanakan, Tahap 6)
-│   ├── jmeter/                             # (direncanakan, Tahap 6)
-│   └── security-dast/                      # (direncanakan, Tahap 6)
-├── 06-bug-reports/
-│   └── bug-reports.md                      # Bug report (10 bug)
-├── 07-interview/
-│   └── interview-guide.md                  # (direncanakan, Tahap 7)
-└── 08-test-report/
-    └── test-report.md                      # (direncanakan, Tahap 5)
+│   └── site-inventory-2026-11-20.md        # Inventaris website (multi-halaman, 19 produk, login)
+├── 02-Standards-References/
+│   ├── README.md
+│   └── standards-journals.md               # Standar ISO/IEEE & jurnal 2022–2026
+├── 03-QA-Planning/
+│   ├── README.md
+│   └── test-plan.md                        # Test plan
+├── 04-Test-Cases/
+│   ├── README.md
+│   └── test-cases-manual.md                # Test case manual (40 test case)
+├── 05-Manual-Testing/
+│   ├── README.md                           # Pendekatan + ringkasan manual testing
+│   ├── black-box-testing/                  # Pendekatan black-box (33 test case)
+│   ├── grey-box-testing/                   # Pendekatan grey-box (6 test case)
+│   ├── white-box-testing/                  # White-box tidak dilakukan
+│   ├── execution-log-02-04-des-2026.md     # Log eksekusi formal 40 test case
+│   ├── execution-log-2026-12-02.md         # Log harian 2 Des 2026
+│   └── testing-evidence/                   # Screenshot bukti pengujian
+├── 06-Automation-Testing/
+│   ├── README.md
+│   ├── cypress/                            # Cypress E2E + hasil run
+│   ├── jmeter/                             # JMeter + hasil (keterbatasan proxy)
+│   └── security-dast/                      # Panduan baseline OWASP ZAP
+├── 07-Bug-Reports/
+│   ├── README.md
+│   └── bug-reports.md                      # Bug report (11 bug)
+├── 08-Interview/
+│   ├── README.md
+│   └── interview-guide.md                  # Panduan wawancara (Blocked)
+└── 09-Final-Report/
+    ├── README.md
+    └── test-report.md                      # Laporan akhir (verdict: belum layak rilis)
 ```
 
 Tautan langsung ke file-file utama:
 
-- [Inventaris Website](00-docs/site-inventory-2026-11-20.md)
-- [Test Plan](02-test-plan/test-plan.md)
-- [Standar & Jurnal](01-references/standards-journals.md)
+- [Inventaris Website](01-Project-Overview/site-inventory-2026-11-20.md)
+- [Test Plan](03-QA-Planning/test-plan.md)
+- [Standar & Jurnal](02-Standards-References/standards-journals.md)
 
 ## 6. Menjalankan Test Otomatis
 
-Test otomatis di proyek ini direncanakan di Tahap 6: Cypress untuk E2E, Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST. Panduan instalasi dan eksekusi ada di folder masing-masing setelah Tahap 6 selesai. HTTP smoke test (Node) sudah jalan dengan hasil 5 dari 5 lolos dan akan dijalankan ulang setelah ada perubahan.
+Test otomatis di proyek ini dijalankan di Tahap 6: Cypress untuk E2E (sudah jalan, 9 dari 15 tes lolos), Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST. Panduan instalasi dan eksekusi ada di folder masing-masing (06-Automation-Testing/). HTTP smoke test (Node) sudah jalan dengan hasil 5 dari 5 lolos dan akan dijalankan ulang setelah ada perubahan.
 
 ## 7. Jadwal (Timeline)
 
@@ -164,11 +177,11 @@ gantt
 | Tahap 2: test plan | 20 Nov 2026 | Selesai |
 | Tahap 3: test case manual | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
 | Tahap 4: bug report | 28–29 Nov 2026 | Selesai (di-push 27 Nov 2026) |
-| Tahap 5: test report | 29–30 Nov 2026 | Berjalan |
-| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–2 Des 2026 | Belum dimulai |
-| Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Belum dimulai |
-| Eksekusi formal test case + retest | 2–4 Des 2026 | Belum dimulai |
-| Finalisasi laporan + push terakhir | 4–5 Des 2026 | Belum dimulai |
+| Tahap 5: test report | 29–30 Nov 2026 | Selesai |
+| Tahap 6: automation (Cypress, JMeter, ZAP) | 30 Nov–2 Des 2026 | Selesai (Cypress jalan; JMeter & ZAP keterbatasan) |
+| Tahap 7: wawancara QA/tester | 30 Nov–2 Des 2026 | Ditunda (Blocked, belum ada narasumber) |
+| Eksekusi formal test case + retest | 2–4 Des 2026 | Selesai |
+| Finalisasi laporan + push terakhir | 4–5 Des 2026 | Berjalan |
 
 ## 8. Diagram Alur
 
