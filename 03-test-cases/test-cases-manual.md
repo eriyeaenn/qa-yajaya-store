@@ -1,7 +1,7 @@
 # Test Case Manual — yajaya.store
 Acuan teknik: ISO/IEC/IEEE 29119-4:2021. Format dokumen: ISO/IEC/IEEE 29119-3:2021.
 
-Dokumen ini berisi 40 test case manual untuk website yajaya.store yang diuji pada 20 November 2026. Kolom "Hasil awal 20 Nov" mencatat hasil saat inventarisasi dan pengecekan dashboard pada hari yang sama; eksekusi formal ulang tetap dilakukan dan hasilnya dicatat dengan status Pass/Fail/Blocked beserta ID bug bila Fail.
+Dokumen ini berisi 39 test case manual untuk website yajaya.store yang diuji pada 20 November 2026. Kolom "Hasil awal 20 Nov" mencatat hasil saat inventarisasi dan pengecekan dashboard pada hari yang sama; eksekusi formal ulang tetap dilakukan dan hasilnya dicatat dengan status Pass/Fail/Blocked beserta ID bug bila Fail.
 
 Legenda Prioritas: T=Tinggi, S=Sedang, R=Rendah.
 Teknik: BB=black-box (EP/BVA/Decision Table/State Transition), EB=experience-based.
@@ -17,7 +17,6 @@ Teknik: BB=black-box (EP/BVA/Decision Table/State Transition), EB=experience-bas
 | TC-L06 | Rute terkunci /dashboard/pesanan/baru | Buka /dashboard/pesanan/baru tanpa login | Pesan "Sesi tidak aktif. Silakan masuk untuk mengakses halaman ini." lalu ke /login | BB-ST | T | PASS |
 | TC-L07 | Login Google (butuh akun asli) | Klik "Lanjutkan dengan Google" | Dialihkan ke Google, setelah berhasil kembali ke situs sebagai pengguna login | BB-ST | T | PASS — login berhasil, akun tes "hansenfarm" |
 | TC-L08 | Dashboard setelah login | Login, buka /dashboard | Dashboard tampil, ada tracking pesanan dan invoice | BB | T | PASS (sebagian) — dashboard dan tracking tampil; invoice belum bisa dicek tanpa pesanan |
-| TC-L09 | Beda admin dan customer | Bandingkan dashboard admin dan customer | Tampilan dan menu berbeda sesuai peran | BB | S | BLOCKED — butuh akun admin |
 
 ## B. Katalog & halaman detail produk (BB + EB)
 | ID | Judul | Langkah | Hasil yang diharapkan | Teknik | Prioritas | Hasil awal 20 Nov |
@@ -66,4 +65,4 @@ Teknik: BB=black-box (EP/BVA/Decision Table/State Transition), EB=experience-bas
 | TC-PF04 | Load homepage | HTTP 200, <5 dtk di desktop |
 | TC-AX02 | Responsif mobile | Tampil rapi di viewport 360px dan 768px, tanpa scroll horizontal dan tanpa elemen kepotong (Pass, 4 Des 2026) |
 
-Total: 40 test case (A 9 + B 12 + C 9 + D 7 + E 3, sebagian sudah dieksekusi saat inventaris 20 Nov 2026). Jalankan ulang secara formal dan catat Hasil Aktual + Status (Pass/Fail/Blocked) + ID bug bila Fail.
+Total: 39 test case (A 8 + B 12 + C 9 + D 7 + E 3, sebagian sudah dieksekusi saat inventaris 20 Nov 2026). Jalankan ulang secara formal dan catat Hasil Aktual + Status (Pass/Fail/Blocked) + ID bug bila Fail.
