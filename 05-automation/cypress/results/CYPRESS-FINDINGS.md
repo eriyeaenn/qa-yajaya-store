@@ -59,26 +59,15 @@ BUG-11.
 
 ## Cara menjalankan ulang
 
-Cypress terinstal di `~/workspace/tools/cypress-run` (binary cache di
-`~/workspace/tools/cypress-cache`, BUKAN di dalam folder repo — jangan
-di-push; `node_modules` tidak boleh masuk repo). Perintah run:
+Cypress perlu terinstal dulu (`npm install cypress` atau `npx cypress install`). Dari dalam folder `05-automation`:
 
 ```bash
-cd ~/workspace/tools/cypress-run
-CYPRESS_CACHE_FOLDER=~/workspace/tools/cypress-cache \
-NODE_PATH=~/workspace/tools/cypress-run/node_modules \
-./node_modules/.bin/cypress run \
-  --project ~/workspace/qa-yajaya-store/05-automation \
-  --spec /home/hatch/workspace/qa-yajaya-store/05-automation/cypress/e2e/smoke.cy.js \
-  --config supportFile=false
+npx cypress run --spec cypress/e2e/smoke.cy.js --config supportFile=false
 ```
 
-Catatan install: unduhan binary Cypress sempat gagal di dalam npm
-(checksum tidak cocok, file terpotong ~5 MB — pola yang sama dengan
-gagalnya Playwright dulu); berhasil setelah unduh manual via curl
-(sha512 terverifikasi cocok) + `CYPRESS_INSTALL_BINARY`. Penyebab lain:
-`/tmp` di VM ini hanya 512 MB dan sempat penuh saat ekstrak — install
-dipindah ke `~/workspace/tools/` (disk utama 7,4 GB kosong).
+Folder `node_modules` tidak ikut di-push ke repo.
+
+Catatan: unduhan binary Cypress sempat gagal di dalam npm (checksum tidak cocok, file terpotong); berhasil setelah diunduh manual dan checksum-nya diverifikasi.
 
 ## Run ulang 4 Des 2026 — 9 lolos, 0 gagal
 
