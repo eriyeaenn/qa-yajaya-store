@@ -40,10 +40,10 @@ Eksekusi formal 2–3 Des 2026 (40 test case):
 |---|---|
 | Test case direncanakan | 40 |
 | Test case dieksekusi | 40 |
-| Lolos (Pass) | 25 |
+| Lolos (Pass) | 26 |
 | Gagal (Fail) | 11 |
-| Blocked | 4 |
-| Persentase lolos | 62,5% (25 dari 40) |
+| Blocked | 3 |
+| Persentase lolos | 65% (26 dari 40) |
 
 Per kategori:
 
@@ -53,15 +53,15 @@ Per kategori:
 | Katalog & produk | 12 | 9 | 3 | 0 |
 | Sablon, galeri, blog | 9 | 4 | 5 | 0 |
 | Navigasi & konten | 7 | 4 | 3 | 0 |
-| Performa & aksesibilitas | 3 | 2 | 0 | 1 |
+| Performa & aksesibilitas | 3 | 3 | 0 | 0 |
 
-Yang Blocked (4): TC-L07 dan TC-L08 (login dan dashboard — butuh
+Yang Blocked (3): TC-L07 dan TC-L08 (login dan dashboard — butuh
 sign-in akun tes "hansenfarm"; di browser yang dipakai eksekusi
 hanya ada akun pribadi yang tersimpan, dan akun itu tidak dipakai
-untuk testing), TC-L09 (butuh akun dengan peran berbeda, di luar
-sudut pandang pelanggan), dan TC-AX02 (responsif mobile 360px dan
-768px — browser yang dipakai tidak bisa mengubah viewport, jadi
-mesti dites dari HP atau Chrome DevTools).
+untuk testing) dan TC-L09 (butuh akun dengan peran berbeda, di luar
+sudut pandang pelanggan). TC-AX02 (responsif mobile) sudah lolos:
+dites 4 Des 2026 lewat Chrome DevTools di viewport 360×800 dan
+768×1024 — tampil rapi, tanpa scroll horizontal.
 
 
 ## 4. Ringkasan Bug
@@ -146,7 +146,7 @@ jadi bagian ini tidak diisi dari hasil wawancara dan tidak dikarang.
 ## 7. Kesimpulan dan Rekomendasi
 
 - **Kesimpulan:** website belum layak rilis. Dari 40 test case,
-  25 lolos (62,5%), 11 gagal, 4 Blocked. Delapan dari sepuluh bug
+  26 lolos (65%), 11 gagal, 3 Blocked. Delapan dari sepuluh bug
   lama masih ada, dan ada satu regresi Major baru (BUG-11) plus tiga
   bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14).
   Dua bug lama sudah tidak muncul lagi (BUG-09 footer, BUG-10 peta).
