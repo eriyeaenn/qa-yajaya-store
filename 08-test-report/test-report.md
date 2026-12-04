@@ -3,7 +3,7 @@
 ## 1. Ringkasan
 
 Pengujian website yajaya.store dilakukan sebagai tester eksternal
-(sudut pandang pelanggan) berdasarkan test plan di `03-QA-Planning/`.
+(sudut pandang pelanggan) berdasarkan test plan di `02-test-plan/`.
 Eksekusi formal jalan 2–3 Des 2026: 6 test case oleh Willy (2 Des)
 dan 34 test case lewat browser (3 Des). Total yang direncanakan:
 **40 test case manual** dan **10 bug** yang sudah didokumentasikan
