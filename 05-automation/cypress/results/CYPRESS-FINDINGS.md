@@ -68,8 +68,8 @@ cd ~/workspace/tools/cypress-run
 CYPRESS_CACHE_FOLDER=~/workspace/tools/cypress-cache \
 NODE_PATH=~/workspace/tools/cypress-run/node_modules \
 ./node_modules/.bin/cypress run \
-  --project ~/workspace/qa-yajaya-store/06-Automation-Testing \
-  --spec /home/hatch/workspace/qa-yajaya-store/06-Automation-Testing/cypress/e2e/smoke.cy.js \
+  --project ~/workspace/qa-yajaya-store/05-automation \
+  --spec /home/hatch/workspace/qa-yajaya-store/05-automation/cypress/e2e/smoke.cy.js \
   --config supportFile=false
 ```
 
