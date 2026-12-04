@@ -31,11 +31,12 @@ Standar acuan: ISO/IEC/IEEE 29119 dan ISO/IEC 25010:2023. Semua standar dan jurn
 - [1. Profil Objek Uji](#1-profil-objek-uji)
 - [2. Sudut Pandang Pengujian](#2-sudut-pandang-pengujian)
 - [3. Alasan Pemilihan Metode](#3-alasan-pemilihan-metode)
-- [4. Status Proyek](#4-status-proyek)
-- [5. Struktur Repository](#5-struktur-repository)
-- [6. Menjalankan Test Otomatis](#6-menjalankan-test-otomatis)
-- [7. Jadwal (Timeline)](#7-jadwal-timeline)
-- [8. Diagram Alur](#8-diagram-alur)
+- [4. Plan Pengetesan (Sesuai ISO)](#4-plan-pengetesan-sesuai-iso)
+- [5. Status Proyek](#5-status-proyek)
+- [6. Struktur Repository](#6-struktur-repository)
+- [7. Menjalankan Test Otomatis](#7-menjalankan-test-otomatis)
+- [8. Jadwal (Timeline)](#8-jadwal-timeline)
+- [9. Diagram Alur](#9-diagram-alur)
 
 ## 1. Profil Objek Uji
 
@@ -74,7 +75,45 @@ Konsekuensinya, defect yang dilaporkan di sini selalu disertai langkah reproduks
 - **Dokumentasi Test Case & Bug Report:** Markdown.
 - **Alat Otomatis:** Cypress untuk E2E, Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST (direncanakan, Tahap 6).
 
-## 4. Status Proyek
+## 4. Plan Pengetesan (Sesuai ISO)
+
+Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap ada di [02-test-plan/test-plan.md](02-test-plan/test-plan.md).
+
+**Acuan standar** (lihat [01-references/standards-journals.md](01-references/standards-journals.md)):
+
+- **ISO/IEC/IEEE 29119-1:2022** — konsep umum dan terminologi software testing.
+- **ISO/IEC/IEEE 29119-5:2024** — keyword-driven testing, dipakai sebagai pola otomatisasi Cypress.
+- **ISO/IEC 25010:2023** — model kualitas produk (9 karakteristik) sebagai dasar pemilihan jenis pengujian.
+- **ISO/IEC 25002:2024** — panduan penyusunan model kualitas SQuaRE.
+- **ISO/IEC 25040:2024** — proses evaluasi kualitas, kerangka verdict akhir.
+- **IEEE 1012-2024** — Verification & Validation (V&V), pendukung traceability.
+
+> Catatan: ISO/IEC/IEEE 29119-2, 29119-3, dan 29119-4 edisi terkininya tahun 2021, di luar rentang 2022–2026 — jadi ketiganya tidak masuk daftar referensi formal. Format test plan, test case, dan test report di repo ini mengikuti struktur yang dijelaskan standar-standar tersebut sebagai konvensi kerja. Penjelasan lengkapnya ada di [01-references/standards-journals.md](01-references/standards-journals.md).
+
+**Langkah proses yang dilakukan:**
+
+1. Inventaris website yang diuji (multi-halaman, 19 produk, login Google-only, order via WhatsApp).
+2. Susun test plan: tujuan, ruang lingkup, kriteria masuk/keluar, jadwal, dan risiko.
+3. Rancang 40 test case manual (login, katalog, sablon, galeri, blog, navigasi, performa, aksesibilitas).
+4. Jalankan eksekusi formal manual (2–3 Des 2026) dan pengujian otomatis (Cypress E2E, JMeter, ZAP).
+5. Catat hasil aktual di log eksekusi, bukti (screenshot), dan defect di bug report.
+6. Retest bug yang sudah diperbaiki, lalu susun laporan akhir dengan verdict.
+
+**Metode pengetesan:**
+
+| Metode | Yang diuji | Test case |
+| --- | --- | --- |
+| **Black-box** (metode utama) | Perilaku website dari sisi pelanggan: login, katalog, pencarian, filter, sortir, detail produk, kalkulator DTF, galeri, blog, navigasi — skenario positif & negatif, *equivalence partitioning*, *boundary value analysis*, *decision table*, *state transition* | 33 test case |
+| **Experience-based** | Error guessing & exploratory: menebak di mana kemungkinan salahnya dari pengalaman tester | 7 test case |
+| **Grey-box** | Alur yang disusun dari pengetahuan sebagian struktur internal (peta rute, struktur dashboard, sitemap) | 6 test case (tumpang tindih dengan black-box) |
+| **White-box** | Struktur kode dan jalur logika — **tidak dilakukan** (di luar sudut pandang pelanggan) | 0 |
+| **Automation** | Cypress E2E (smoke test), JMeter (load/stress/spike), OWASP ZAP (security DAST) | 15 tes Cypress |
+
+**Jenis pengujian per karakteristik kualitas (ISO 25010:2023):** functional suitability, interaction capability, reliability (prioritas tinggi), performance efficiency, security (prioritas sedang). Maintainability, flexibility, dan safety tidak dinilai karena butuh akses kode dan infrastruktur.
+
+> **Yang masih tertahan:** TC-L07 dan TC-L08 (login + dashboard, butuh sign-in akun tes yang tidak tersedia di browser eksekusi), TC-L09 (butuh akun admin), TC-AX02 (viewport mobile 360/768px), wawancara (Blocked — belum ada narasumber), JMeter (tidak jalan di VM karena proxy) dan ZAP (belum jalan, tidak ada Docker).
+
+## 5. Status Proyek
 
 - **Inventaris website:** selesai. Website multi-halaman, 19 produk, login Google-only, order lewat WhatsApp.
 - **Test plan:** selesai, mengikuti inventaris terbaru.
@@ -95,7 +134,7 @@ Eksekusi formal selesai 2–3 Desember 2026, hasilnya seperti ini:
 
 > Catatan: laporan ini disusun sebagai tugas kuliah Testing & QA; semua temuan berasal dari pengujian langsung di website yajaya.store dari sudut pandang pelanggan, tanpa akses ke source code.
 
-## 5. Struktur Repository
+## 6. Struktur Repository
 
 ```
 qa-yajaya-store/
@@ -142,11 +181,11 @@ Tautan langsung ke file-file utama:
 - [Test Plan](02-test-plan/test-plan.md)
 - [Standar & Jurnal](01-references/standards-journals.md)
 
-## 6. Menjalankan Test Otomatis
+## 7. Menjalankan Test Otomatis
 
 Test otomatis di proyek ini dijalankan di Tahap 6: Cypress untuk E2E (sudah jalan, 9 dari 15 tes lolos), Apache JMeter untuk performance testing, dan OWASP ZAP untuk security DAST. Panduan instalasi dan eksekusi ada di folder masing-masing (05-automation/). HTTP smoke test (Node) sudah jalan dengan hasil 5 dari 5 lolos dan akan dijalankan ulang setelah ada perubahan.
 
-## 7. Jadwal (Timeline)
+## 8. Jadwal (Timeline)
 
 Deadline pengumpulan laporan: **Sabtu, 5 Desember 2026**.
 
@@ -183,7 +222,7 @@ gantt
 | Eksekusi formal test case + retest | 2–4 Des 2026 | Selesai |
 | Finalisasi laporan + push terakhir | 4–5 Des 2026 | Berjalan |
 
-## 8. Diagram Alur
+## 9. Diagram Alur
 
 ### Alur proses pengujian
 
