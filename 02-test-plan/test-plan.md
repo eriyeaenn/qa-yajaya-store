@@ -7,9 +7,9 @@
 | Standar acuan | ISO/IEC/IEEE 29119-1:2022, ISO/IEC/IEEE 29119-5:2024, ISO/IEC 25010:2023, ISO/IEC 25002:2024, ISO/IEC 25040:2024, IEEE 1012-2024 |
 | Sudut pandang | Tester dari sisi pelanggan (external / customer perspective) — tanpa white-box, tanpa akses source code |
 | Status dokumen | 20 November 2026 |
-| Referensi lengkap | [02-Standards-References/standards-journals.md](../02-Standards-References/standards-journals.md) |
+| Referensi lengkap | [01-references/standards-journals.md](../01-references/standards-journals.md) |
 
-Catatan soal standar: format dokumen test plan ini mengikuti struktur yang dijelaskan ISO/IEC/IEEE 29119-3:2021 sebagai konvensi kerja. Namun karena aturan tugas ini hanya menerima referensi 2022–2026, dan edisi terkini 29119-2, 29119-3, serta 29119-4 terbit tahun 2021, ketiga standar itu tidak dimasukkan ke daftar referensi formal. Penjelasan lengkapnya ada di [02-Standards-References/standards-journals.md](../02-Standards-References/standards-journals.md).
+Catatan soal standar: format dokumen test plan ini mengikuti struktur yang dijelaskan ISO/IEC/IEEE 29119-3:2021 sebagai konvensi kerja. Namun karena aturan tugas ini hanya menerima referensi 2022–2026, dan edisi terkini 29119-2, 29119-3, serta 29119-4 terbit tahun 2021, ketiga standar itu tidak dimasukkan ke daftar referensi formal. Penjelasan lengkapnya ada di [01-references/standards-journals.md](../01-references/standards-journals.md).
 
 ## 1. Tujuan Pengujian (Test Objectives)
 
@@ -92,7 +92,7 @@ Yang bukan tujuan pengujian ini: menilai kualitas kode sumber, mengukur code cov
 ### 3.1 Entry Criteria — pengujian boleh dimulai bila:
 
 1. Website <https://www.yajaya.store/> bisa diakses dan mengembalikan HTTP 200.
-2. Inventaris website yang diuji sudah selesai dan didokumentasikan ([01-Project-Overview/site-inventory-2026-11-20.md](../01-Project-Overview/site-inventory-2026-11-20.md)).
+2. Inventaris website yang diuji sudah selesai dan didokumentasikan ([00-docs/site-inventory-2026-11-20.md](../00-docs/site-inventory-2026-11-20.md)).
 3. Test plan ini sudah dibaca oleh tim (persetujuan formal di bagian 9).
 4. Lingkungan pengujian sudah siap: browser Chrome, Firefox, dan Edge; perangkat desktop dan mobile; akses internet stabil.
 5. Daftar test case manual sudah ditulis dan diberi ID serta prioritas.
