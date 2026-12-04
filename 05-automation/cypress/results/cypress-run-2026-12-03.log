@@ -1,0 +1,87 @@
+
+DevTools listening on ws://127.0.0.1:46213/devtools/browser/63598e1d-8f2a-4d65-99b4-2b8c69586cd1
+
+tput: No value for $TERM and no -T specified
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        14.5.4                                                                         │
+  │ Browser:        Electron 130 (headless)                                                        │
+  │ Node Version:   v24.22.1 (/usr/bin/node)                                                       │
+  │ Specs:          1 found (smoke.cy.js)                                                          │
+  │ Searched:       cypress/e2e/smoke.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  smoke.cy.js                                                                     (1 of 1)
+[4571:1203/074556.195748:ERROR:nss_util.cc(227)] Error initializing NSS with a persistent database (sql:/home/hatch/.pki/nssdb): NSS error code: -8126
+
+
+  yajaya.store — smoke E2E
+    ✓ TC-PF04: homepage 200 + judul YAJAYA tampil (2218ms)
+    ✓ TC-L01/TC-L02: halaman login & register hanya tombol Google (964ms)
+    ✓ TC-L05: /dashboard tanpa login dilempar ke /login (798ms)
+    ✓ TC-K01: katalog menampilkan 19 produk (1904ms)
+    ✓ TC-K03: search "denim" hanya Celana Denim (1518ms)
+    ✓ TC-K05: filter kategori Hoodie menghasilkan 1 produk (1169ms)
+    1) TC-K06: sortir harga rendah ke tinggi, pertama Rp10.000
+    - TC-SB01: kalkulator DTF Logo x3 = Rp30.000 (TODO: selector)
+    ✓ TC-K10: tombol Pesan Sekarang mengarah ke wa.me (hanya cek href, jangan klik kirim) (2509ms)
+    ✓ TC-NV06: /cart, /checkout, /admin menghasilkan 404 (141ms)
+    - TC-G01: filter galeri Komunitas (BUG-01)
+    - TC-G03: lightbox galeri Sablon Plastisol (BUG-02)
+    - TC-NV01: kartu Polo Shirt di Home (BUG-03)
+    - TC-K04: search "polo" (BUG-05)
+    - TC-NV05: peta di /kontak (BUG-10)
+
+
+  8 passing (24s)
+  6 pending
+  1 failing
+
+  1) yajaya.store — smoke E2E
+       TC-K06: sortir harga rendah ke tinggi, pertama Rp10.000:
+     AssertionError: Timed out retrying after 10000ms: Expected to find content: 'Rp10.000' but never did.
+      at Context.eval (webpack:///./cypress/e2e/smoke.cy.js:52:28)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        15                                                                               │
+  │ Passing:      8                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      6                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     23 seconds                                                                       │
+  │ Spec Ran:     smoke.cy.js                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /home/hatch/workspace/qa-yajaya-store/05-automation/cypress/screenshots/smoke.cy     (1280x720)
+     .js/yajaya.store — smoke E2E -- TC-K06 sortir harga rendah ke tinggi, pertama Rp               
+     10.000 (failed).png                                                                            
+
+
+================================================================================
+
+tput: No value for $TERM and no -T specified
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  smoke.cy.js                              00:23       15        8        1        6        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     00:23       15        8        1        6        -  
+
