@@ -138,22 +138,29 @@ Plan pengetesan mengikuti panduan standar yang dipilih kelompok. Detail lengkap 
 
 ## 5. Status Proyek
 
-- **Inventaris website:** selesai. Website multi-halaman, 19 produk, login Google-only, order lewat WhatsApp.
-- **Test plan:** selesai, mengikuti inventaris terbaru.
-- **Test case manual:** 39 test case, eksekusi formal selesai 2–4 Des 2026: 28 lolos, 11 gagal, 0 Blocked (71,8%).
-- **Bug report:** 15 bug sudah didokumentasikan (BUG-01 sampai BUG-15), lengkap dengan langkah reproduksi, severity, dan priority — 8 Major, 4 Minor, 3 Cosmetic.
-- **Test otomatis:** HTTP smoke test 5 dari 5 lolos. Cypress E2E sudah jalan (4 Des 2026): 9 dari 15 tes lolos, 0 gagal, 6 di-skip. JMeter sudah jalan di laptop (4 Des 2026): baseline 10 user, load 50, stress 200, dan spike 200 — 1.380 sampel, 0 error, paling lambat 830 ms. ZAP sudah jalan di laptop (4 Des 2026): 6 alert, 0 High, 3 Medium jadi BUG-12 s.d. BUG-14.
-- **Dashboard:** sudah diuji dengan akun Google (akun tes 'hansenfarm') — menu, statistik, form order 6 langkah, dan tracking sudah diperiksa. Yang belum bisa diuji: timeline tracking produksi dan invoice, karena keduanya baru muncul setelah ada pesanan.
-- **Wawancara:** belum ada narasumber (Blocked di test report §6; dikerjakan menyusul setelah laporan ini). Panduan wawancara sudah siap; transkrip akan diisi setelah wawancara nyata (Tahap 7).
+- **Inventaris website:** selesai. Website terdiri dari beberapa halaman utama, 19 produk, login Google-only, dan pemesanan melalui WhatsApp.
+- **Test plan:** selesai, disusun berdasarkan inventaris website dan ruang lingkup pengujian.
+- **Test case manual:** 39 test case telah dieksekusi secara formal pada 2–4 Desember 2026, dengan hasil 28 Pass, 11 Fail, dan 0 Blocked (71,8%).
+- **Bug report:** 15 bug telah didokumentasikan, terdiri dari 8 Major, 4 Minor, dan 3 Cosmetic.
+- **Pengujian otomatis:** Cypress E2E menghasilkan 9 Pass, 0 Fail, dan 6 Pending. HTTP smoke test menghasilkan 5 Pass dari 5 pengujian.
+- **Performance testing:** JMeter menjalankan 4 skenario dengan total 1.380 sampel dan 0 error.
+- **Security testing:** OWASP ZAP menghasilkan 6 alert, termasuk 3 temuan Medium yang didokumentasikan sebagai BUG-12 sampai BUG-14.
+- **Dashboard pelanggan:** sudah diuji menggunakan akun Google untuk memeriksa menu, statistik, formulir order, dan tracking. Invoice belum dapat diuji karena membutuhkan pesanan sungguhan.
+- **Wawancara:** belum dilaksanakan karena belum tersedia narasumber. Panduan wawancara sudah disiapkan.
 
 ### Ringkasan Hasil
 
-Eksekusi formal selesai 2–4 Desember 2026, hasilnya seperti ini:
+Pengujian formal dilaksanakan pada 2–4 Desember 2026 dengan hasil sebagai berikut:
 
-- **Test case manual:** 39 dieksekusi — 28 lolos, 11 gagal, 0 Blocked (71,8% lolos). Tidak ada yang Blocked — TC-L09 dihapus dari daftar (butuh akun admin, di luar sudut pandang pelanggan). TC-L08 lolos sebagian — bagian invoice tidak bisa dites tanpa pesanan beneran.
-- **Bug:** 15 bug sudah didokumentasikan — 8 Major, 4 Minor, 3 Cosmetic. Daftar lengkapnya ada di `06-bug-reports/bug-reports.md`. Retest 3 Des 2026: BUG-01 sampai BUG-08 masih ada, BUG-09 dan BUG-10 sudah tidak muncul, plus 1 bug baru BUG-11 (Major, regresi tombol "Pesan Sekarang"), 3 bug baru dari scan ZAP 4 Des 2026 (BUG-12 s.d. BUG-14, header keamanan), dan 1 bug baru dari pemeriksaan dashboard 4 Des 2026 (BUG-15, form order terisi data dummy).
-- **Test otomatis:** Cypress E2E 9 dari 15 tes lolos, 0 gagal, 6 di-skip (run ulang 4 Des 2026). HTTP smoke test 5 dari 5 lolos. JMeter dan ZAP sudah jalan di laptop (4 Des 2026) — rinciannya di test report §5.
-- **Verdict: belum layak rilis.** Tiga bug Major lama masih ada (BUG-01, BUG-02, BUG-03) ditambah regresi Major baru (BUG-11) dan 3 bug Major baru dari scan ZAP (BUG-12 s.d. BUG-14). Rincian lengkapnya ada di `08-test-report/test-report.md`.
+- **Pengujian manual:** 39 test case, terdiri dari 28 Pass dan 11 Fail.
+- **Pengujian otomatis:** Cypress menghasilkan 9 Pass, 0 Fail, dan 6 Pending.
+- **Performance testing:** JMeter menghasilkan 1.380 sampel dengan 0 error.
+- **Security testing:** OWASP ZAP menemukan beberapa masalah konfigurasi keamanan yang didokumentasikan dalam bug report.
+- **Bug:** terdapat 15 bug yang terdokumentasi. BUG-09 dan BUG-10 sudah tidak muncul saat retest, sedangkan 13 bug lainnya masih perlu ditindaklanjuti.
+
+**Verdict: BELUM LAYAK RILIS.**
+
+Kesimpulan tersebut didasarkan pada masih adanya temuan Major yang belum terselesaikan, baik dari pengujian fungsional maupun pemeriksaan keamanan. Rincian lengkap tersedia pada `08-test-report/test-report.md`.
 
 Per kategori:
 
