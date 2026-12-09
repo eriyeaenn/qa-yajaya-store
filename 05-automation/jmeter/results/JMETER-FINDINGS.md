@@ -67,3 +67,5 @@ File `.jtl` keempat run laptop (baseline, load 50, stress 200, spike 200 — tot
 
 - JMeter: **sudah jalan di laptop 4 Des 2026** — empat skenario (baseline 10, load 50, stress 200, spike 200), total 1.380 sampel, semuanya HTTP 200, 0 error, paling lambat 830 ms (di bawah batas 5.000 ms). Di mesin pengujian JMeter tetap tidak bisa jalan (kendala proxy) — itu keterbatasan mesin, bukan hasil.
 - Angka performa yang bisa dikutip: hasil JMeter laptop ini + HTTP smoke test 30 Nov (homepage 200, 835 ms) + hasil manual TC-PF04.
+
+Semua skenario memakai metode GET dan menguji halaman yang sama, supaya hasilnya bisa dibandingkan.
