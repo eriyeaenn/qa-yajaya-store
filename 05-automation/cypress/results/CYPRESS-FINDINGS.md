@@ -90,3 +90,5 @@ Run ulang 4 Des 2026, 16 detik, spec `cypress/e2e/smoke.cy.js`:
 
 Semua spec lolos. Screenshot gagal dari run pertama sudah dihapus
 karena kegagalannya tidak lagi ter-reproduksi.
+
+Run ulang dilakukan setelah ada perubahan kecil pada skrip, untuk memastikan hasilnya tetap sama.
