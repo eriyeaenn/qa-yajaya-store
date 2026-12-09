@@ -65,4 +65,18 @@ Teknik: BB=black-box (EP/BVA/Decision Table/State Transition), EB=experience-bas
 | TC-PF04 | Load homepage | HTTP 200, <5 dtk di desktop |
 | TC-AX02 | Responsif mobile | Tampil rapi di viewport 360px dan 768px, tanpa scroll horizontal dan tanpa elemen kepotong (Pass, 4 Des 2026) |
 
+## F. Skenario Pengujian Negatif Tambahan (Belum Dieksekusi)
+
+Skenario berikut disiapkan untuk memperluas pengujian terhadap input yang tidak valid atau tidak sesuai dengan kondisi normal. Seluruh skenario masih berstatus rencana dan belum dihitung sebagai hasil eksekusi formal.
+
+| ID | Judul | Langkah Pengujian | Hasil yang Diharapkan | Teknik | Status |
+|---|---|---|---|---|---|
+| TC-NEG-01 | Pencarian produk tidak ditemukan | Buka katalog, masukkan kata kunci yang tidak tersedia, misalnya `xyzproduk123` | Website menampilkan kondisi tidak ada produk yang sesuai tanpa error | BB-EP | Belum diuji |
+| TC-NEG-02 | Pencarian dengan karakter khusus | Masukkan karakter khusus seperti `!@#$%^` pada kolom pencarian | Website menangani input tanpa crash atau menampilkan hasil yang tidak sesuai | BB-EP | Belum diuji |
+| TC-NEG-03 | Kalkulator DTF dengan jumlah nol | Buka /sablon, pilih ukuran Logo, masukkan jumlah 0 | Sistem menolak jumlah nol atau menampilkan validasi yang sesuai dan tidak menghasilkan pesanan dengan jumlah tidak valid | BB-BVA | Belum diuji |
+| TC-NEG-04 | Kalkulator DTF dengan jumlah negatif | Buka /sablon, pilih ukuran Logo, masukkan jumlah -1 | Sistem menolak jumlah negatif dan tidak menghitung harga sebagai transaksi yang valid | BB-BVA | Belum diuji |
+| TC-NEG-05 | Kalkulator DTF tanpa jumlah | Buka /sablon, pilih ukuran Logo, kosongkan kolom jumlah | Sistem memberikan validasi bahwa jumlah harus diisi sebelum perhitungan dilakukan | BB-BVA | Belum diuji |
+
+**Catatan:** Lima skenario tambahan ini merupakan rencana pengujian negatif dan belum termasuk dalam 39 test case formal yang telah dieksekusi. Hasil aktual dan statusnya akan diperbarui setelah pengujian langsung dilakukan.
+
 Total: 39 test case (A 8 + B 12 + C 9 + D 7 + E 3, sebagian sudah dieksekusi saat inventaris 20 Nov 2026). Jalankan ulang secara formal dan catat Hasil Aktual + Status (Pass/Fail/Blocked) + ID bug bila Fail.
