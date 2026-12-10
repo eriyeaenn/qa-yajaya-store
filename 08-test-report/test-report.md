@@ -23,6 +23,8 @@ mengarah ke halaman login, bukan ke WhatsApp, jadi jalur order utama
 dari halaman produk tertutup. Perlu diperbaiki dan di-retest dulu
 sebelum rilis.
 
+Verdict ini diambil setelah seluruh test case dieksekusi dan semua bug didokumentasikan.
+
 ## 2. Ruang Lingkup
 
 - Yang diuji: website yajaya.store multi-halaman, 19 produk,
