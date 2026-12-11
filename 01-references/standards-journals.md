@@ -97,3 +97,5 @@ Standar lama IEEE 829-2008 disebut di sini hanya sebagai catatan: standar itu su
 1. **Tidak ditemukan jurnal Sinta 1** untuk topik ini di rentang 2022–2026. Yang terverifikasi kuat itu Sinta 2 (JUTIF 2024 dan RESTI 2023). Jangan klaim ada referensi Sinta 1 di laporan ini.
 2. **ISO 25010 dan ISO 29119 itu standar, bukan jurnal.** Di laporan, keduanya ditulis di bagian standar, bukan di bagian jurnal.
 3. **Semua referensi di atas terbit 2022–2026.** Referensi di luar rentang itu sengaja tidak dimasukkan, kecuali IEEE 829-2008 yang hanya disebut sekilas di bagian A sebagai standar lama yang sudah digantikan.
+
+Standar-standar di atas dipakai sebagai acuan test plan, teknik pengujian, dan format laporan.
