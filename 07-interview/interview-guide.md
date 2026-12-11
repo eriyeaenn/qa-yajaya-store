@@ -42,3 +42,5 @@ Format: online (Google Meet/Zoom/WA call) atau offline. Durasi target 30-45 meni
 - [ ] Kandidat narasumber dicari — BELUM ADA (butuh nama/kontak dari user atau pencarian LinkedIn/komunitas)
 - [ ] Jadwal wawancara — BELUM
 - [ ] Transkrip — BELUM
+
+Panduan ini dipakai apa adanya kalau nanti ada narasumber yang bersedia diwawancarai.
