@@ -78,3 +78,5 @@ Dokumen ini berisi bug yang ditemukan pada website yajaya.store yang diuji pada 
 - Aktual: kolom "No. WhatsApp Konfirmasi" sudah terisi "081234567890" dan kolom "Alamat Pengiriman" sudah terisi "Jl. Pajajaran No. 45, Bogor", padahal di halaman Profil nomor WhatsApp dan alamat lengkap pengiriman masih kosong (hanya Kota "Bogor" dan Kode Pos "16143" yang terisi). Jadi data di form order bukan berasal dari profil pengguna.
 - Harapan: kolom nomor WhatsApp dan alamat pengiriman kosong kalau profil belum diisi, atau terisi dari data profil yang sebenarnya.
 - Catatan: kalau pengguna tidak sadar dan langsung submit, pesanan bisa terkirim dengan nomor WA dan alamat yang salah.
+
+Semua bug di atas ditemukan selama pengujian 2-4 Desember 2026; BUG-01 sampai BUG-08 sudah di-retest tanggal 3 Desember.
