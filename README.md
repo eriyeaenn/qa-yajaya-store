@@ -177,6 +177,8 @@ Catatan: per 4 Des 2026, 13 bug masih Open (BUG-01 s.d. BUG-08 masih ada, BUG-11
 
 > Catatan: laporan ini disusun sebagai tugas kuliah Testing & QA; semua temuan berasal dari pengujian langsung di website yajaya.store dari sudut pandang pelanggan, tanpa akses ke source code.
 
+Seluruh angka di laporan ini bisa dilacak kembali ke log eksekusi dan file-file di repositori ini.
+
 ## 6. Struktur Repository
 
 ```
